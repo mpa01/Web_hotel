@@ -1,7 +1,7 @@
 # PLAN.MD — AI Hotels · Informe de traspaso
 
 > Documento para continuar el desarrollo con Claude Code. Recoge **lo que ha pedido el usuario**, **las decisiones tomadas con él**, **lo que ya está hecho** y **lo que falta**, fase por fase.
-> Fecha del informe: 30/11/2026 · Estado: **las 5 fases están hechas; pendiente de que el usuario confirme la fase 5**.
+> Fecha del informe: 30/11/2026 · Estado: **proyecto terminado: las 5 fases están hechas y confirmadas por el usuario**.
 
 ---
 
@@ -218,7 +218,7 @@ Web_hotel_playa/
 - Muestra la página de inicio, el buscador, el listado de habitaciones, el formulario de datos y la confirmación, con la paleta GTA VI.
 - El usuario dio el visto bueno a la dirección. Usaba el nombre provisional "Hotel Alba": en el producto real es **AI Hotels**.
 
-### Fase 1 · Base de datos ✅ (entregada; **pendiente de que el usuario la ejecute**)
+### Fase 1 · Base de datos ✅ (ejecutada en Laragon y confirmada)
 - `package.json` raíz y `scripts/dev.mjs`. Al ejecutar `npm run dev`:
   1. Comprueba Node 20+ y busca PHP en `PHP_BINARY`, en el PATH o en `C:\xampp\php\php.exe`.
   2. Comprueba PHP 8.2+ y las extensiones (`pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `ctype`, `dom`, y `zip` si falta vendor). Si falta alguna, explica cómo activarla en `php.ini`.
@@ -277,7 +277,7 @@ En el entorno de Claude solo se pudo comprobar la **sintaxis** (`php -l` en todo
 
 **✅ Fase 1 verificada.**
 
-### Fase 2 · Backend (API REST) ✅ (30/11/2026; **pendiente de que el usuario la confirme**)
+### Fase 2 · Backend (API REST) ✅ (30/11/2026; confirmada por el usuario)
 - **Rutas** (`routes/api.php`): ver la tabla «API» del README. Las de reservas usan el código: `/api/reservations/{reservation:code}`.
 - **Idioma:** `SetLocale` (en el grupo `api`) mira `?lang=`, después `Accept-Language`, después `users.locale` y, si no hay nada, `es`. Añade la cabecera `Content-Language`.
 - **Autenticación:** Sanctum SPA con `Auth::guard('web')`. Se regenera la sesión al entrar, se usa `throttle:login` (5 por minuto por email + IP) y el email se guarda siempre en minúsculas. El mensaje de error de login es genérico. `role` se asigna aparte, nunca en masa.
@@ -330,12 +330,12 @@ En el entorno de Claude solo se pudo comprobar la **sintaxis** (`php -l` en todo
 
 ---
 
-## 10. Lo que falta, fase por fase
+## 10. Fases (todas terminadas)
 
 ### Fase 2 · Backend ✅
 Hecha: ver §8.
 
-### Fase 3 · Frontend (React + Vite) ✅ (30/11/2026; **pendiente de que el usuario la confirme**)
+### Fase 3 · Frontend (React + Vite) ✅ (30/11/2026; confirmada por el usuario)
 **Decisiones del usuario:** el frontend se escribe en **JavaScript (JSX)**; el pago es un **paso provisional** (reserva pendiente, cuenta atrás de 15 min y un aviso de que la tarjeta llega en la fase 5); las fuentes van **incluidas** con `@fontsource` (Outfit e Inter), no se cargan de Google.
 
 - **Dependencias:** react 18.3, react-router-dom 6, axios, i18next/react-i18next, react-hook-form, zod, @hookform/resolvers, lucide-react, @fontsource/outfit e inter, y vite 5. `package-lock.json` incluido.
@@ -372,7 +372,7 @@ Hecha: ver §8.
   - las notas de las habitaciones solo están en español.
 - **Notas para la fase 5:** `PaymentStep.jsx` está preparado para añadir el formulario de tarjeta; tras pagar hay que llevar a una confirmación (puede reutilizarse `ReservationDetail`).
 
-### Fase 4 · Panel de administración ✅ (30/11/2026; **pendiente de que el usuario la confirme**)
+### Fase 4 · Panel de administración ✅ (30/11/2026; confirmada por el usuario)
 **Decisiones del usuario:** el panel va **solo en español** (los textos para clientes se editan en ES/EN/DE). Al cancelar, **el admin elige el reembolso**: el de la política o el 100 %. Un **bloqueo con reservas avisa y deja confirmar**, y esas reservas siguen en pie. Hay una **portada con el resumen del día**.
 
 - **API (`/api/admin/*`, `auth:sanctum` + `admin`), 30 rutas:**
@@ -418,7 +418,7 @@ Hecha: ver §8.
   - en los emails, añadir la cabecera `X-Reservation-Id` (`StoreEmailCopy::RESERVATION_HEADER`) para enlazarlos con la reserva en el buzón;
   - `cancelByAdmin()` y `cancel()` deberían enviar el email de cancelación.
 
-### Fase 5 · Pagos y emails ✅ (30/11/2026; **pendiente de que el usuario la confirme**)
+### Fase 5 · Pagos y emails ✅ (30/11/2026; confirmada por el usuario)
 **Decisiones del usuario:** cualquier tarjeta válida (Luhn) se aprueba, salvo la **4000 0000 0000 0002**, que se rechaza. Solo hay **emails de confirmación y de cancelación**. Tras un rechazo se puede **reintentar sin límite mientras dure la retención** de 15 min.
 
 - **Pasarela (`App\Services\Payments\FakePaymentGateway`):**
