@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\AvailabilityController;
 use App\Http\Controllers\Api\PasswordResetController;
@@ -47,8 +48,27 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reservations/{reservation:code}/cancellation-quote', [ReservationController::class, 'cancellationQuote']);
     Route::post('/reservations/{reservation:code}/cancel', [ReservationController::class, 'cancel']);
 
-    // Panel de administración (fase 4).
+    // Panel de administración: solo usuarios con rol admin (middleware EnsureAdmin).
     Route::middleware('admin')->prefix('admin')->group(function () {
-        //
+        Route::get('/dashboard', Admin\DashboardController::class);
+        Route::get('/calendar', Admin\CalendarController::class);
+
+        Route::apiResource('room-types', Admin\RoomTypeController::class)->parameters(['room-types' => 'roomType']);
+        Route::post('/room-types/{roomType}/images', [Admin\RoomTypeImageController::class, 'store']);
+        Route::post('/room-type-images/{image}/cover', [Admin\RoomTypeImageController::class, 'cover']);
+        Route::delete('/room-type-images/{image}', [Admin\RoomTypeImageController::class, 'destroy']);
+
+        Route::apiResource('rooms', Admin\RoomController::class)->except('show');
+        Route::apiResource('amenities', Admin\AmenityController::class)->except('show');
+        Route::apiResource('seasons', Admin\SeasonController::class)->except('show');
+        Route::apiResource('date-blocks', Admin\DateBlockController::class)->only(['index', 'store', 'destroy'])
+            ->parameters(['date-blocks' => 'dateBlock']);
+
+        Route::get('/reservations', [Admin\ReservationController::class, 'index']);
+        Route::get('/reservations/{reservation:code}', [Admin\ReservationController::class, 'show']);
+        Route::patch('/reservations/{reservation:code}/status', [Admin\ReservationController::class, 'updateStatus']);
+
+        Route::get('/emails', [Admin\EmailLogController::class, 'index']);
+        Route::get('/emails/{email}', [Admin\EmailLogController::class, 'show']);
     });
 });

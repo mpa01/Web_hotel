@@ -10,4 +10,15 @@ return [
     'room_capacity' => 'En la habitación :number caben como máximo :max huéspedes.',
     'cannot_cancel' => 'Esta reserva ya no se puede cancelar.',
     'reset_link_sent' => 'Si el email está registrado, te hemos enviado un enlace para restablecer la contraseña.',
+    'invalid_transition' => 'Una reserva «:from» no puede pasar a «:to».',
+    'before_arrival' => 'Todavía no es el día de llegada: el check-in y el «no presentado» se hacen a partir de ese día.',
+    'rooms_taken' => 'No se puede confirmar: otras reservas ocupan ya la(s) habitación(es) :numbers en esas fechas.',
+    'status' => [
+        'pending_payment' => 'pendiente de pago',
+        'confirmed' => 'confirmada',
+        'cancelled' => 'cancelada',
+        'checked_in' => 'en curso',
+        'completed' => 'completada',
+        'no_show' => 'no presentado',
+    ],
 ];

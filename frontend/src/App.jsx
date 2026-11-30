@@ -16,6 +16,18 @@ import ResetPassword from './pages/auth/ResetPassword.jsx';
 import MyReservations from './pages/account/MyReservations.jsx';
 import ReservationDetail from './pages/account/ReservationDetail.jsx';
 import Profile from './pages/account/Profile.jsx';
+import AdminLayout from './pages/admin/AdminLayout.jsx';
+import Dashboard from './pages/admin/Dashboard.jsx';
+import Calendar from './pages/admin/Calendar.jsx';
+import Reservations from './pages/admin/Reservations.jsx';
+import ReservationAdmin from './pages/admin/ReservationAdmin.jsx';
+import RoomTypesAdmin from './pages/admin/RoomTypesAdmin.jsx';
+import RoomTypeForm from './pages/admin/RoomTypeForm.jsx';
+import RoomsAdmin from './pages/admin/RoomsAdmin.jsx';
+import AmenitiesAdmin from './pages/admin/AmenitiesAdmin.jsx';
+import SeasonsAdmin from './pages/admin/SeasonsAdmin.jsx';
+import BlocksAdmin from './pages/admin/BlocksAdmin.jsx';
+import EmailsAdmin from './pages/admin/EmailsAdmin.jsx';
 
 /**
  * Rutas de la web.
@@ -51,6 +63,22 @@ export default function App() {
         <Route path="perfil" element={<RequireAuth><Profile /></RequireAuth>} />
 
         <Route path="*" element={<NotFound />} />
+      </Route>
+
+      {/* Panel de administración (solo en español; AdminLayout comprueba que eres admin) */}
+      <Route path="admin" element={<AdminLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="calendario" element={<Calendar />} />
+        <Route path="reservas" element={<Reservations />} />
+        <Route path="reservas/:code" element={<ReservationAdmin />} />
+        <Route path="tipos" element={<RoomTypesAdmin />} />
+        <Route path="tipos/:id" element={<RoomTypeForm />} />
+        <Route path="habitaciones" element={<RoomsAdmin />} />
+        <Route path="servicios" element={<AmenitiesAdmin />} />
+        <Route path="temporadas" element={<SeasonsAdmin />} />
+        <Route path="bloqueos" element={<BlocksAdmin />} />
+        <Route path="buzon" element={<EmailsAdmin />} />
+        <Route path="*" element={<p>Esta sección no existe.</p>} />
       </Route>
     </Routes>
   );

@@ -22,7 +22,8 @@
     "logout": "Abmelden",
     "login": "Anmelden",
     "language": "Sprache",
-    "skip": "Zum Inhalt springen"
+    "skip": "Zum Inhalt springen",
+    "admin": "Verwaltung"
   },
   "footer": {
     "tagline": "Ein Strandhotel für Paare – mit Platz für die ganze Familie.",

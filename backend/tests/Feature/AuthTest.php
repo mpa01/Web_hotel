@@ -51,7 +51,7 @@ class AuthTest extends TestCase
         ], ['Accept-Language' => 'es-ES,es;q=0.9'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['name', 'email', 'password'])
-            ->assertJsonPath('errors.email.0', 'Ya existe una cuenta con el email indicado.');
+            ->assertJsonPath('errors.email.0', 'Ya existe una cuenta con ese email.');
 
         $this->postJson('/api/register?lang=de', ['email' => 'no-es-un-email'])
             ->assertUnprocessable()

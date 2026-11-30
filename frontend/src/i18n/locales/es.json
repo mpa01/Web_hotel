@@ -22,7 +22,8 @@
     "logout": "Salir",
     "login": "Entrar",
     "language": "Idioma",
-    "skip": "Saltar al contenido"
+    "skip": "Saltar al contenido",
+    "admin": "Panel"
   },
   "footer": {
     "tagline": "Hotel de playa pensado para parejas, con sitio para toda la familia.",

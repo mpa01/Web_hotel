@@ -44,7 +44,11 @@ return [
     'regex' => 'Das Format von :attribute ist ungültig.',
     'required' => ':Attribute ist ein Pflichtfeld.',
     'string' => ':Attribute muss ein Text sein.',
-    'unique' => 'Es gibt bereits ein Konto mit dieser :attribute.',
+    'unique' => ':Attribute ist bereits vergeben.',
+
+    'custom' => [
+        'email' => ['unique' => 'Es gibt bereits ein Konto mit dieser E-Mail-Adresse.'],
+    ],
 
     'attributes' => [
         'name' => 'Name',

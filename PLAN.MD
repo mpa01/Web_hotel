@@ -1,7 +1,7 @@
 # PLAN.MD — AI Hotels · Informe de traspaso
 
 > Documento para continuar el desarrollo con Claude Code. Recoge **lo que ha pedido el usuario**, **las decisiones tomadas con él**, **lo que ya está hecho** y **lo que falta**, fase por fase.
-> Fecha del informe: 30/11/2026 · Estado: **fases 1, 2 y 3 de 5 hechas; siguiente: fase 4 (panel de administración), pendiente de que el usuario confirme la fase 3**.
+> Fecha del informe: 30/11/2026 · Estado: **fases 1 a 4 de 5 hechas; siguiente: fase 5 (pagos y emails), pendiente de que el usuario confirme la fase 4**.
 
 ---
 
@@ -25,7 +25,7 @@ Proyecto en: `C:\Users\Mark\DAW26-27\Desarrollo_IA\Web_hotel_playa` (Windows).
    1. Base de datos ✅
    2. Backend ✅
    3. Frontend ✅
-   4. Panel de administración ⏳
+   4. Panel de administración ✅
    5. Pagos y emails ⏳
 4. **Al terminar cada fase:** explicar qué se ha hecho y **cómo probarlo**, y esperar confirmación antes de pasar a la siguiente.
 5. **Código comentado y bien organizado.** Los comentarios van en español.
@@ -84,6 +84,8 @@ Proyecto en: `C:\Users\Mark\DAW26-27\Desarrollo_IA\Web_hotel_playa` (Windows).
 | 3 | Tests | Tests de backend para las reglas críticas: solapes, precios por temporada y penalización por cancelación. Se ejecutan con `npm test` (SQLite en memoria). |
 | 3b | Recuperar contraseña | **Sí** (decidido el 30/11/2026). El email con el enlace va al Buzón de pruebas y apunta a la web React: `/reset-password?token=…&email=…`. |
 | 3c | Varias habitaciones | **El cliente indica cuántos huéspedes van en cada habitación** (mínimo 1 y máximo la capacidad del tipo). Con 1 habitación, la búsqueda solo muestra los tipos donde caben todos; con varias, todos los tipos con hueco. |
+| 4a | Panel | **Solo en español.** Al cancelar, el admin elige el reembolso (política o 100 %). Los bloqueos con reservas avisan y dejan confirmar. Hay una portada con el resumen del día. |
+| 4b | Check-in y no presentado | Solo a partir del día de llegada (hora de Madrid). |
 | 3d | Límites de estancia | **Máximo 30 noches** y llegada **como mucho a 365 días vista** (`config/hotel.php`: `max_nights` y `max_days_ahead`). |
 | 4 | Reparto de habitaciones | Enfocado a parejas sin dejar fuera a las familias (ver §5). |
 | 5 | Elección de habitación | El cliente **elige un tipo** y después el sistema le **muestra las habitaciones disponibles de ese tipo** para elegir una concreta. |
@@ -168,8 +170,8 @@ Web_hotel_playa/
 │   │   ├── Console/Commands/      InstallCommand (app:install) ✅
 │   │   ├── Enums/                 UserRole, ReservationStatus, PaymentType, PaymentStatus ✅
 │   │   ├── Http/Controllers/Api/  Auth, PasswordReset, RoomType, Availability, Reservation ✅ · pago ⏳
-│   │   ├── Http/Controllers/Api/Admin/  CRUDs, temporadas, bloqueos, calendario, buzón ⏳
-│   │   ├── Http/Requests/         validación en servidor ✅ (Auth/*, Availability, FreeRooms, StoreReservation, Concerns/ValidatesStayDates)
+│   │   ├── Http/Controllers/Api/Admin/  Dashboard, Calendar, RoomType(+Image), Room, Amenity, Season, DateBlock, Reservation, EmailLog ✅
+│   │   ├── Http/Requests/         validación en servidor ✅ (Auth/*, Admin/*, Availability, FreeRooms, StoreReservation, Concerns/ValidatesStayDates)
 │   │   ├── Http/Resources/        User, RoomType, Amenity, Reservation ✅
 │   │   ├── Http/Middleware/       SetLocale, EnsureAdmin (alias «admin») ✅
 │   │   ├── Listeners/             StoreEmailCopy: copia cada email en email_logs ✅
@@ -198,7 +200,8 @@ Web_hotel_playa/
         │   ├── booking/           StayStep, RoomsStep, ChooseStep, SummaryStep, PaymentStep
         │   ├── auth/              Login, Register, ForgotPassword, ResetPassword
         │   ├── account/           MyReservations, ReservationDetail, Profile
-        │   └── admin/             (fase 4)
+        │   └── admin/             AdminLayout, Dashboard, Calendar, Reservations, ReservationAdmin, RoomTypesAdmin,
+        │                          RoomTypeForm, RoomsAdmin, AmenitiesAdmin, SeasonsAdmin, BlocksAdmin, EmailsAdmin, shared ✅
         ├── styles/                tokens.css, base.css, layout.css
         └── utils/                 format.js, apiErrors.js, navigation.js, validation/schemas.js
 ```
@@ -366,15 +369,51 @@ Hecha: ver §8.
   - las notas de las habitaciones solo están en español.
 - **Notas para la fase 5:** `PaymentStep.jsx` está preparado para añadir el formulario de tarjeta; tras pagar hay que llevar a una confirmación (puede reutilizarse `ReservationDetail`).
 
-### Fase 4 · Panel de administración (`/admin`)
-- CRUD de **tipos de habitación**: textos en los 3 idiomas, servicios, imágenes (subida a `storage/app/public` con validación de tipo y tamaño) y activar o desactivar.
-- CRUD de **habitaciones**: número, planta, notas y activa. No se puede borrar una habitación con reservas, porque la clave foránea es `restrict`.
-- CRUD de **servicios** (amenities) en los 3 idiomas.
-- **Temporadas y precios**: rangos de fechas sin solaparse y precio por tipo.
-- **Bloqueos de fechas**, por habitación o de todo el hotel. Avisar si hay reservas afectadas.
-- **Calendario**: planning propio con habitaciones en filas y días en columnas, sin librerías de pago. Muestra reservas por estado y bloqueos, con filtros por tipo y rango.
-- **Reservas**: listado con filtros y cambio de estado según `ReservationStatus::allowedTransitions()`.
-- **Buzón de pruebas**: lista de `email_logs` y vista del HTML.
+### Fase 4 · Panel de administración ✅ (30/11/2026; **pendiente de que el usuario la confirme**)
+**Decisiones del usuario:** el panel va **solo en español** (los textos para clientes se editan en ES/EN/DE). Al cancelar, **el admin elige el reembolso**: el de la política o el 100 %. Un **bloqueo con reservas avisa y deja confirmar**, y esas reservas siguen en pie. Hay una **portada con el resumen del día**.
+
+- **API (`/api/admin/*`, `auth:sanctum` + `admin`), 30 rutas:**
+  - `dashboard`, `calendar` (`from`, `days` ≤ 62, `room_type_id`);
+  - CRUD de `room-types`: guarda las traducciones con `updateOrCreate` y los servicios con `sync`. No se puede borrar un tipo con habitaciones o reservas;
+  - `room-types/{id}/images`: `image` JPG/PNG/WebP, 4 MB como máximo y ≥ 600×400; se guarda con `store()` (nombre aleatorio) en `storage/app/public/room-types/{id}`. Además, `room-type-images/{id}/cover` y `DELETE`, que borra el archivo y pasa la portada a otra foto;
+  - CRUD de `rooms`: el número es único y no se puede borrar una habitación con reservas;
+  - CRUD de `amenities`: el icono tiene que estar en `AmenityRequest::ICONS`, la misma lista que `AmenityIcon.jsx`;
+  - CRUD de `seasons`, que no pueden solaparse (se excluye la propia al editar). Un precio vacío se borra y ese tipo usa su precio base;
+  - `date-blocks`: un **409** con `affected` si hay reservas activas; `confirm: true` bloquea igualmente;
+  - `reservations` (paginado, `q` con LIKE y parámetros enlazados, `status`, `from` y `to`), `reservations/{code}` (con pagos, `allowed_transitions` y `cancellation.policy` / `cancellation.full`) y `PATCH reservations/{code}/status`;
+  - `emails` y `emails/{id}`.
+- **`ReservationService`:**
+  - `cancelByAdmin(fullRefund)`: el admin puede cancelar en cualquier momento;
+  - `changeStatus()` respeta `allowedTransitions()`;
+  - **check-in y no presentado solo desde el día de llegada** (regla añadida en esta fase);
+  - confirmar a mano una pendiente comprueba `roomsTakenByOthers()`.
+- **`RoomTypeImage`:** la URL es relativa (`/storage/…`) para que pase por el proxy de Vite.
+- **Validación:** el mensaje genérico de `unique` es neutro («:Attribute ya está en uso.») y hay uno propio para `email` («Ya existe una cuenta con ese email»).
+- **Seeder:** los pagos de ejemplo llevan la fecha de la reserva (cobro) y la de la cancelación (reembolso).
+- **Frontend (`src/pages/admin/`):**
+  - `AdminLayout` comprueba que el usuario es admin y monta la barra superior y el menú lateral (en móvil, una fila desplazable). Además: Dashboard, Calendar (rejilla CSS propia, sin librerías), Reservations (filtros en la URL), ReservationAdmin, RoomTypesAdmin, RoomTypeForm (pestañas de idioma; validación en JS porque `required` no funciona en pestañas ocultas), RoomsAdmin, AmenitiesAdmin, SeasonsAdmin, BlocksAdmin (flujo del 409) y EmailsAdmin;
+  - el buzón muestra el HTML en un `<iframe sandbox="">` con `srcDoc`;
+  - `api/admin.js` manda `Accept-Language: es`; `shared.jsx` reúne las utilidades; los estilos están en `styles/admin.css`;
+  - en la cabecera pública, el enlace «Panel» aparece si `user.is_admin`.
+- **Tests:** `AdminTest`, con 13 tests: permisos, CRUD de tipos con 3 idiomas, borrados prohibidos, temporadas solapadas, bloqueo con 409 y confirmación, transiciones (y la regla del día de llegada), confirmar una pendiente caducada, cancelación por política o completa, búsqueda (con un intento de inyección), calendario, fotos (SVG y tamaño pequeño rechazados, portada, borrado) y buzón. **En total: 44 tests y 290 comprobaciones.**
+- **Verificado en el navegador:**
+  - resumen, calendario (con reservas y el bloqueo de la 205) y detalle de reserva con las dos opciones de reembolso;
+  - formulario de tipo: la validación abre la pestaña del idioma con el error;
+  - bloqueo con reservas afectadas, buzón con email en inglés, temporadas y reservas en móvil;
+  - habitaciones: alta de la 411, borrado de la 101 rechazado y de la 411 aceptado, desactivar y reactivar la 104 (desaparece de la web pública y vuelve);
+  - servicios: código repetido rechazado; alta, asignación a un tipo (sale en alemán en la web pública) y borrado;
+  - foto: subida de un JPG de 1200×800, portada, uso en la web pública y borrado (el archivo desaparece);
+  - `vite build` sin errores.
+- **Fallos corregidos durante la verificación:**
+  - `[hidden]` no ocultaba los paneles con `display: grid` (se arregló en `base.css` para toda la web);
+  - las columnas del calendario eran demasiado anchas;
+  - check-in posible antes de la llegada;
+  - el mensaje de «único» hablaba de «cuenta» en campos que no eran el email.
+- **Aviso sobre la vista previa de Claude Code:** al pararla (`preview_stop`) solo se cierra `dev.mjs` y Vite y PHP siguen ocupando los puertos 5173 y 8000. Con `Ctrl+C` en la terminal sí se cierra todo.
+- **Notas para la fase 5:**
+  - `PaymentStep.jsx` y `POST /api/reservations/{code}/pay`;
+  - en los emails, añadir la cabecera `X-Reservation-Id` (`StoreEmailCopy::RESERVATION_HEADER`) para enlazarlos con la reserva en el buzón;
+  - `cancelByAdmin()` y `cancel()` deberían enviar el email de cancelación.
 
 ### Fase 5 · Pagos y emails
 - `FakePaymentGateway`:

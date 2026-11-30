@@ -22,7 +22,8 @@
     "logout": "Log out",
     "login": "Log in",
     "language": "Language",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "admin": "Admin panel"
   },
   "footer": {
     "tagline": "A beach hotel designed for couples, with room for the whole family.",

@@ -91,7 +91,7 @@ Necesitas tres cosas instaladas en el ordenador:
 | 1 | Base de datos: migraciones, modelos y datos de prueba | ✅ Hecha |
 | 2 | Backend: API de autenticación, disponibilidad, reservas y cancelaciones | ✅ Hecha |
 | 3 | Frontend React: web pública, reserva y «Mis reservas» (ES/EN/DE) | ✅ Hecha (el pago con tarjeta llega en la fase 5) |
-| 4 | Panel de administración | ⏳ |
+| 4 | Panel de administración | ✅ Hecha |
 | 5 | Pago simulado y emails | ⏳ |
 
 ---
@@ -113,6 +113,24 @@ El login usa **Sanctum en modo SPA**: antes de iniciar sesión, la web pide `GET
 | `GET /reservations/{código}` | Detalle de una reserva (solo su dueño o un admin) | sí |
 | `GET /reservations/{código}/cancellation-quote` | Cuánto se devolvería si se cancela ahora | sí |
 | `POST /reservations/{código}/cancel` | Cancelar (100 % o 75 % de reembolso según el plazo) | sí |
+
+---
+
+## 🛠 Panel de administración (fase 4)
+
+Entra en la web con `admin@aihotels.test` / `Admin1234!` y pulsa **Panel** en la cabecera (o ve a http://localhost:5173/admin). El panel está en español.
+
+| Sección | Qué permite |
+|---|---|
+| Resumen | Ocupación de esta noche, llegadas y salidas de hoy y reservas pendientes de pago |
+| Calendario | Habitaciones en filas y días en columnas; reservas por color de estado y bloqueos rayados; filtros por fecha, días y tipo |
+| Reservas | Búsqueda (código, nombre o email), filtros, detalle con pagos y cambio de estado (check-in, check-out, no presentado, cancelar eligiendo el reembolso) |
+| Tipos de habitación | Datos, textos en ES/EN/DE, servicios incluidos y fotos (JPG, PNG o WebP de hasta 4 MB) |
+| Habitaciones | Alta, edición, activar/desactivar y borrado (solo si no tienen reservas) |
+| Servicios | Nombre en los 3 idiomas e icono |
+| Temporadas y precios | Rangos de fechas sin solaparse con precio por tipo (atajos de ±%) |
+| Bloqueos | Por habitación o de todo el hotel; avisa si hay reservas en esas fechas |
+| Buzón de pruebas | Los emails que «envía» la web (en local no salen) |
 
 ---
 

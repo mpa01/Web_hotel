@@ -6,7 +6,11 @@
 | adds friendly field names (it is merged with the framework's file).
 */
 return [
-    'unique' => 'An account with that :attribute already exists.',
+    'unique' => 'That :attribute is already in use.',
+
+    'custom' => [
+        'email' => ['unique' => 'An account with that email already exists.'],
+    ],
 
     'attributes' => [
         'name' => 'name',

@@ -108,13 +108,83 @@ class ReservationService
      */
     public function cancel(Reservation $reservation): Reservation
     {
-        return DB::transaction(function () use ($reservation) {
+        return $this->doCancel($reservation, byAdmin: false, fullRefund: false);
+    }
+
+    /**
+     * Cancelación desde el panel. El admin puede cancelar en cualquier momento
+     * (también pasada la hora de llegada) y elige el reembolso: el de la
+     * política o el 100 % (p. ej. si cancela el hotel).
+     */
+    public function cancelByAdmin(Reservation $reservation, bool $fullRefund): Reservation
+    {
+        return $this->doCancel($reservation, byAdmin: true, fullRefund: $fullRefund);
+    }
+
+    /**
+     * Cambio de estado desde el panel, respetando ReservationStatus::allowedTransitions().
+     * Para cancelar se usa cancelByAdmin().
+     *
+     * @throws ValidationException si el cambio no está permitido.
+     */
+    public function changeStatus(Reservation $reservation, ReservationStatus $next): Reservation
+    {
+        return DB::transaction(function () use ($reservation, $next) {
+            $reservation = Reservation::query()->lockForUpdate()->findOrFail($reservation->id);
+
+            if (! $reservation->status->canTransitionTo($next)) {
+                throw ValidationException::withMessages(['status' => __('messages.invalid_transition', [
+                    'from' => __('messages.status.'.$reservation->status->value),
+                    'to' => __('messages.status.'.$next->value),
+                ])]);
+            }
+
+            // El check-in y el «no presentado» solo tienen sentido a partir del día de llegada.
+            if (in_array($next, [ReservationStatus::CheckedIn, ReservationStatus::NoShow], true) && ! $this->arrivalDayReached($reservation)) {
+                throw ValidationException::withMessages(['status' => __('messages.before_arrival')]);
+            }
+
+            if ($next === ReservationStatus::Confirmed) {
+                // Confirmar a mano una pendiente (p. ej. pagó en recepción). Si su retención
+                // ya caducó, alguien podría haber reservado esas habitaciones mientras tanto.
+                $taken = $this->availability->roomsTakenByOthers($reservation);
+                if ($taken) {
+                    throw ValidationException::withMessages(['status' => __('messages.rooms_taken', ['numbers' => implode(', ', $taken)])]);
+                }
+                $reservation->confirmed_at = now();
+                $reservation->expires_at = null;
+            }
+
+            $reservation->status = $next;
+            $reservation->save();
+
+            return $reservation;
+        });
+    }
+
+    /** ¿Ha llegado ya (hora de Madrid) el día de entrada de la reserva? */
+    public function arrivalDayReached(Reservation $reservation): bool
+    {
+        return CarbonImmutable::now(config('hotel.timezone'))->toDateString() >= $reservation->check_in->toDateString();
+    }
+
+    private function doCancel(Reservation $reservation, bool $byAdmin, bool $fullRefund): Reservation
+    {
+        return DB::transaction(function () use ($reservation, $byAdmin, $fullRefund) {
             // Relee la reserva bloqueada: evita cancelar dos veces con dos clics seguidos.
             $reservation = Reservation::query()->lockForUpdate()->findOrFail($reservation->id);
             $quote = $this->cancellation->quote($reservation);
 
-            if (! $quote['cancellable']) {
+            $allowed = $byAdmin
+                ? $reservation->status->canTransitionTo(ReservationStatus::Cancelled)
+                : $quote['cancellable'];
+            if (! $allowed) {
                 throw ValidationException::withMessages(['reservation' => __('messages.cannot_cancel')]);
+            }
+
+            if ($fullRefund) {
+                $quote['penalty'] = '0.00';
+                $quote['refund'] = $quote['paid'];
             }
 
             if ((float) $quote['refund'] > 0) {

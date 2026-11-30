@@ -63,6 +63,28 @@ class AvailabilityService
     }
 
     /**
+     * Números de las habitaciones de una reserva que OTRAS reservas activas ocupan
+     * en sus mismas noches. Se usa al confirmar a mano una reserva pendiente.
+     *
+     * @return array<int, string>
+     */
+    public function roomsTakenByOthers(\App\Models\Reservation $reservation): array
+    {
+        $in = $reservation->check_in->toDateString();
+        $out = $reservation->check_out->toDateString();
+
+        return Room::query()
+            ->whereIn('id', $reservation->rooms()->pluck('room_id'))
+            ->whereHas('reservationRooms.reservation', fn (Builder $q) => $q
+                ->whereKeyNot($reservation->id)
+                ->occupying()
+                ->overlapping($in, $out))
+            ->orderBy('number')
+            ->pluck('number')
+            ->all();
+    }
+
+    /**
      * Número de habitaciones libres por tipo: [room_type_id => cantidad].
      *
      * @return array<int, int>

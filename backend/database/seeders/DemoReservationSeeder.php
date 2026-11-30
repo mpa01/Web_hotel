@@ -144,11 +144,19 @@ class DemoReservationSeeder extends Seeder
             $reservation->rooms()->create($line);
         }
 
-        $reservation->payments()->create($this->payment(PaymentType::Charge, $total));
+        // El cobro lleva la fecha de la reserva y el reembolso, la de la cancelación.
+        $this->savePayment($reservation, PaymentType::Charge, $total, $createdAt);
 
         if ($cancelled) {
-            $reservation->payments()->create($this->payment(PaymentType::Refund, $total));
+            $this->savePayment($reservation, PaymentType::Refund, $total, $reservation->cancelled_at);
         }
+    }
+
+    private function savePayment(Reservation $reservation, PaymentType $type, string $amount, $at): void
+    {
+        $payment = $reservation->payments()->make($this->payment($type, $amount));
+        $payment->created_at = $payment->updated_at = $at;
+        $payment->save();
     }
 
     /**

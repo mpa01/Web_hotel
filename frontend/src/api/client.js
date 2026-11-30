@@ -18,7 +18,10 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  config.headers['Accept-Language'] = i18n.language || 'es';
+  // El panel de administración fija «es»; el resto usa el idioma de la web.
+  if (!config.headers['Accept-Language']) {
+    config.headers['Accept-Language'] = i18n.language || 'es';
+  }
   return config;
 });
 

@@ -45,7 +45,12 @@ return [
     'regex' => 'El formato de :attribute no es válido.',
     'required' => ':Attribute es obligatorio.',
     'string' => ':Attribute debe ser un texto.',
-    'unique' => 'Ya existe una cuenta con :attribute indicado.',
+    'unique' => ':Attribute ya está en uso.',
+
+    // Mensajes concretos para un campo y una regla.
+    'custom' => [
+        'email' => ['unique' => 'Ya existe una cuenta con ese email.'],
+    ],
 
     // Nombres de los campos tal como se muestran al usuario.
     'attributes' => [

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CalendarCheck, LogOut, Menu, UserRound, X } from 'lucide-react';
+import { CalendarCheck, LayoutDashboard, LogOut, Menu, UserRound, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { LANGUAGES } from '../i18n/index.js';
 
@@ -51,6 +51,11 @@ export default function Header() {
 
           {user ? (
             <>
+              {user.is_admin && (
+                <NavLink to="/admin" className="nav__link">
+                  <LayoutDashboard size={18} aria-hidden="true" /> {t('nav.admin')}
+                </NavLink>
+              )}
               <NavLink to="/mis-reservas" className="nav__link">
                 <CalendarCheck size={18} aria-hidden="true" /> {t('nav.myReservations')}
               </NavLink>

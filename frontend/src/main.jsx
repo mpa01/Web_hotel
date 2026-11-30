@@ -13,6 +13,7 @@ import './i18n/index.js';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
+import './styles/admin.css';
 
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
