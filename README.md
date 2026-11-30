@@ -47,7 +47,7 @@ Necesitas tres cosas instaladas en el ordenador:
 
 | Dirección | Qué es |
 |---|---|
-| http://localhost:5173 | La web del hotel *(disponible desde la fase 3)* |
+| http://localhost:5173 | **La web del hotel** |
 | http://127.0.0.1:8000 | Estado del backend y de la base de datos |
 | http://127.0.0.1:8000/api/health | Lo mismo en formato JSON |
 
@@ -90,7 +90,7 @@ Necesitas tres cosas instaladas en el ordenador:
 |---|---|---|
 | 1 | Base de datos: migraciones, modelos y datos de prueba | ✅ Hecha |
 | 2 | Backend: API de autenticación, disponibilidad, reservas y cancelaciones | ✅ Hecha |
-| 3 | Frontend React: web pública, reserva y «Mis reservas» (ES/EN/DE) | ⏳ |
+| 3 | Frontend React: web pública, reserva y «Mis reservas» (ES/EN/DE) | ✅ Hecha (el pago con tarjeta llega en la fase 5) |
 | 4 | Panel de administración | ⏳ |
 | 5 | Pago simulado y emails | ⏳ |
 
@@ -162,7 +162,16 @@ Todos estos valores están en `backend/config/hotel.php`.
 │   └── database/
 │       ├── migrations/        estructura de las tablas
 │       └── seeders/           datos de prueba
-└── frontend/             React + Vite (fase 3)
+└── frontend/             React + Vite (JavaScript)
+    ├── public/images/         ilustraciones SVG (hero, palmeras y habitaciones)
+    └── src/
+        ├── api/               llamadas a la API (axios con cookies de Sanctum)
+        ├── components/        cabecera, pie, buscador, tarjetas, pasos de la reserva…
+        ├── context/           sesión del usuario y estado del flujo de reserva
+        ├── i18n/              textos en español, inglés y alemán
+        ├── pages/             portada, habitaciones, reserva, cuenta y «Mis reservas»
+        ├── styles/            tokens de color (paleta atardecer) y estilos mobile-first
+        └── utils/             formato de fechas e importes, y validación (zod)
 ```
 
 ## 🧱 Modelo de datos

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Junior Suite Terraza: butacas en la terraza privada">
+  <!-- Detalle: dos butacas con cojines bajo una pérgola. -->
+  <rect width="800" height="540" fill="#FFD9C7"/>
+  <rect y="250" width="800" height="110" fill="#0B7A76"/>
+  <rect y="360" width="800" height="180" fill="#FCE3D6"/>
+  <!-- Pérgola -->
+  <path d="M40 40h720" stroke="#4E1757" stroke-width="12" stroke-linecap="round"/>
+  <path d="M80 40v320M720 40v320" stroke="#4E1757" stroke-width="10"/>
+  <g stroke="#B8295F" stroke-width="6" opacity="0.6">
+    <path d="M140 40l-20 30M240 40l-20 30M340 40l-20 30M440 40l-20 30M540 40l-20 30M640 40l-20 30"/>
+  </g>
+  <!-- Butacas -->
+  <g>
+    <rect x="170" y="330" width="170" height="90" rx="22" fill="#fff"/>
+    <rect x="186" y="300" width="138" height="56" rx="20" fill="#F27A45"/>
+    <path d="M186 420v50M324 420v50" stroke="#4E1757" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="460" y="330" width="170" height="90" rx="22" fill="#fff"/>
+    <rect x="476" y="300" width="138" height="56" rx="20" fill="#D4246E"/>
+    <path d="M476 420v50M614 420v50" stroke="#4E1757" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- Mesita con limonada -->
+  <rect x="368" y="400" width="64" height="70" rx="10" fill="#4E1757"/>
+  <path d="M388 370h24l-3 30h-18z" fill="#FFF1E8" stroke="#EEDFE8" stroke-width="3"/>
+  <circle cx="404" cy="368" r="6" fill="#FFB38A"/>
+</svg>

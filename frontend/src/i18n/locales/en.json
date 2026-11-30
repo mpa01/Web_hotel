@@ -1,0 +1,273 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "guestsCount_one": "{{count}} guest",
+    "guestsCount_other": "{{count}} guests",
+    "nightsCount_one": "{{count}} night",
+    "nightsCount_other": "{{count}} nights",
+    "roomsCount_one": "{{count}} room",
+    "roomsCount_other": "{{count}} rooms",
+    "change": "Change",
+    "continue": "Continue",
+    "sending": "Sending…",
+    "optional": "optional"
+  },
+  "nav": {
+    "home": "AI Hotels, go to the home page",
+    "menu": "Menu",
+    "main": "Main navigation",
+    "rooms": "Rooms",
+    "book": "Book",
+    "myReservations": "My bookings",
+    "logout": "Log out",
+    "login": "Log in",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "footer": {
+    "tagline": "A beach hotel designed for couples, with room for the whole family.",
+    "address": "Paseo Marítimo 1, Costa del Sol (fictional address)",
+    "stay": "Your stay",
+    "links": "Links",
+    "demo": "Demo project: no real payments are taken."
+  },
+  "policy": {
+    "times": "Check-in from {{in}} · check-out until {{out}}",
+    "freeShort": "Free cancellation up to 72 h before arrival",
+    "free": "Free cancellation up to 72 hours before 13:00 on your arrival day: you get 100% back.",
+    "late": "If you cancel less than 72 hours before, we charge 25% and refund 75%."
+  },
+  "home": {
+    "title": "Beach hotel",
+    "tag": "Beach hotel · 40 rooms",
+    "headline": "Seafront sunsets, just for two",
+    "lead": "Wake up to the sound of the waves, have breakfast on the terrace and watch the sun set over the Mediterranean. Families are welcome too.",
+    "searchTitle": "When are you coming?",
+    "features": {
+      "beach": { "title": "Right on the beach", "text": "Step out of your room and onto the sand. Towels and umbrella included in the suites." },
+      "couples": { "title": "Made for couples", "text": "Quiet rooms, welcome cava and terraces to watch the sunset." },
+      "cancel": { "title": "Book with confidence", "text": "Free cancellation up to 72 hours before arrival." }
+    },
+    "roomsEyebrow": "Rooms",
+    "roomsTitle": "Choose your spot by the sea",
+    "allRooms": "See all",
+    "policiesEyebrow": "Good to know",
+    "policiesTitle": "Times and cancellation"
+  },
+  "search": {
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "guests": "Guests",
+    "submit": "Check availability"
+  },
+  "room": {
+    "capacity_one": "Up to {{count}} person",
+    "capacity_other": "Up to {{count}} people",
+    "amenities": "Included amenities",
+    "from": "From, per night",
+    "fromPerNight": "From, per night",
+    "priceNote": "VAT included. Prices vary by season.",
+    "checkAvailability": "Check availability"
+  },
+  "rooms": {
+    "title": "Our rooms",
+    "eyebrow": "AI Hotels",
+    "lead": "Five room types, from the cosiest double to the suite with a hot tub to watch the sunset.",
+    "details": "View details",
+    "back": "All rooms",
+    "imageAlt": "{{name}}, image {{n}}",
+    "gallery": "Image gallery"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Back to the home page"
+  },
+  "booking": {
+    "stepsLabel": "Booking steps",
+    "steps": {
+      "stay": "Dates",
+      "rooms": "Rooms",
+      "choose": "Choice",
+      "summary": "Summary",
+      "payment": "Payment"
+    },
+    "nightlyDetail": "See price per night",
+    "total": "Total",
+    "stay": {
+      "title": "When would you like to come?",
+      "lead": "Tell us your dates and how many of you are coming."
+    },
+    "rooms": {
+      "title": "Will this booking be for 1 room or several?",
+      "one": "1 room",
+      "oneHint": "All guests in the same room.",
+      "many": "Several rooms",
+      "manyHint": "Split the guests across 2 or more rooms with the same dates.",
+      "needMany_one": "There are more of you than fit in one room: you need at least {{count}} room.",
+      "needMany_other": "There are more of you than fit in one room: you need at least {{count}} rooms.",
+      "oneGuest": "With 1 guest you can only book 1 room.",
+      "howMany": "How many rooms?",
+      "howManyHint": "Up to {{max}} per booking."
+    },
+    "choose": {
+      "titleOne": "Choose your room",
+      "titleMany": "Choose your rooms",
+      "searching": "Looking for free rooms…",
+      "closed": "The hotel is closed on those dates",
+      "noneTitle": "No rooms left on those dates",
+      "noneText": "Try other dates or fewer guests.",
+      "otherDates": "Change dates",
+      "notEnough_one": "There is not {{count}} free room left on those dates.",
+      "notEnough_other": "There are not {{count}} free rooms left on those dates. Try fewer rooms or other dates.",
+      "guestsAssigned": "Guests assigned: {{assigned}} of {{total}}",
+      "yourRoom": "Your room",
+      "roomN": "Room {{n}}",
+      "choose": "Choose",
+      "selected": "Selected",
+      "roomNumber": "No. {{number}} (floor {{floor}})",
+      "pickType": "1. Choose the room type",
+      "stayPrice": "Whole stay",
+      "left_one": "{{count}} room left",
+      "left_other": "{{count}} rooms left",
+      "pickRoom": "2. Choose your {{type}} room",
+      "guestsInRoom": "Guests in this room",
+      "guestsInRoomHint": "Sleeps up to {{max}}.",
+      "confirmRoom": "Confirm this room"
+    },
+    "summary": {
+      "title": "Review your booking",
+      "yourDetails": "Your details",
+      "addPhone": "Add phone number",
+      "loginNeeded": "You need an account to finish your booking. Your choices are saved while you log in or sign up.",
+      "requests": "Special requests",
+      "requestsHint": "Arrival time, cot, celebrations… We will do our best.",
+      "freeUntil": "Free cancellation until {{date}} at 13:00.",
+      "yourStay": "Your stay",
+      "vat": "VAT included.",
+      "pickAgain": "Choose another room",
+      "submit": "Confirm and go to payment",
+      "holdNote": "We hold the rooms for 15 minutes so you can complete the payment."
+    }
+  },
+  "payment": {
+    "title": "Payment",
+    "holdLeft": "to complete the payment",
+    "toPay": "Amount to pay",
+    "phaseTitle": "Card payment arrives in phase 5",
+    "phaseText": "Your booking has been created and the rooms are on hold. The (simulated) card form will be added in phase 5 of the project.",
+    "expiredTitle": "The time to pay has run out",
+    "expiredText": "The rooms are available to other guests again. You can start a new search.",
+    "viewReservation": "View booking",
+    "searchAgain": "Search again"
+  },
+  "reservations": {
+    "title": "My bookings",
+    "code": "Booking code",
+    "empty": "You have no bookings yet.",
+    "upcoming": "Upcoming",
+    "past": "Past and cancelled",
+    "view": "View",
+    "cancelledOk": "Booking cancelled",
+    "refundInfo": "We will refund {{amount}} to the card you paid with.",
+    "pendingTitle": "Awaiting payment",
+    "pendingText": "The rooms are on hold until {{time}}.",
+    "goToPayment": "Go to payment",
+    "arrival": "Arrival",
+    "from": "from {{time}}",
+    "departure": "Departure",
+    "until": "until {{time}}",
+    "stay": "Stay",
+    "penalty": "Penalty",
+    "refunded": "Refunded",
+    "freeUntil": "Free cancellation until {{time}}.",
+    "cancel": "Cancel booking",
+    "cancelTitle": "Are you sure you want to cancel?",
+    "cancelNothingPaid": "This booking has not been paid yet: it is cancelled free of charge.",
+    "cancelFree": "You are within the free cancellation period: we will refund {{amount}} (100%).",
+    "cancelLate": "Your arrival is less than 72 hours away: a penalty of {{penalty}} (25%) applies and we will refund {{refund}}.",
+    "cancelConfirm": "Yes, cancel",
+    "keep": "No, keep the booking"
+  },
+  "status": {
+    "pending_payment": "Awaiting payment",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled",
+    "checked_in": "In progress",
+    "completed": "Completed",
+    "no_show": "No-show",
+    "expired": "Expired"
+  },
+  "fields": {
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "password": "Password",
+    "passwordConfirm": "Repeat the password",
+    "newPassword": "New password"
+  },
+  "auth": {
+    "passwordRules": "At least 8 characters, with letters and numbers.",
+    "backToLogin": "Back to log in",
+    "login": {
+      "title": "Log in",
+      "lead": "Log in to book and see your bookings.",
+      "remember": "Remember me on this device",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "noAccount": "Don't have an account?"
+    },
+    "register": {
+      "title": "Create account",
+      "lead": "You only need an account to book and manage your stays.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "lead": "Enter your email and we will send you a link to create a new password.",
+      "submit": "Send link",
+      "localNote": "In this test version emails are not sent: the administrator sees them in the panel's Test inbox."
+    },
+    "reset": {
+      "title": "New password",
+      "invalidLink": "The link is not valid.",
+      "requestNew": "Request a new link",
+      "lead": "Choose a new password for {{email}}.",
+      "submit": "Save password"
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "saved": "Changes saved.",
+    "emailFixed": "The email cannot be changed.",
+    "language": "Language",
+    "languageHint": "Language of the website and of the emails we send you.",
+    "save": "Save changes"
+  },
+  "errors": {
+    "network": "Cannot connect to the server. Is the backend running (npm run dev)?",
+    "sessionExpired": "Your session has expired. Please try again.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "notFound": "We could not find what you are looking for.",
+    "server": "A server error occurred. Please try again in a few minutes.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "tooLong": "The text is too long.",
+    "email": "Enter a valid email.",
+    "passwordMin": "The password must be at least 8 characters long.",
+    "passwordLetters": "The password must contain at least one letter.",
+    "passwordNumbers": "The password must contain at least one number.",
+    "phone": "Enter a valid phone number (digits, spaces, +, - and brackets only).",
+    "nameMin": "Enter your name (at least 2 characters).",
+    "passwordMatch": "The passwords do not match.",
+    "guestsMin": "There must be at least 1 guest.",
+    "guestsMax": "Too many guests for one booking.",
+    "checkInPast": "Check-in cannot be before today.",
+    "checkInTooFar": "You can book up to one year ahead.",
+    "checkOutAfter": "Check-out must be after check-in.",
+    "maxNights": "A stay cannot be longer than 30 nights."
+  }
+}

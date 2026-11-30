@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Doble Brisa: cama doble junto a una ventana con cortinas al viento">
+  <!-- Doble Brisa: habitación luminosa, cortinas movidas por la brisa y un trozo de mar. -->
+  <rect width="800" height="540" fill="#FFF1E8"/>
+  <rect y="400" width="800" height="140" fill="#FCE3D6"/>
+  <!-- Ventana -->
+  <rect x="470" y="70" width="230" height="250" rx="10" fill="#FFD9C7"/>
+  <rect x="470" y="196" width="230" height="124" fill="#0B7A76"/>
+  <circle cx="620" cy="190" r="34" fill="#FFB38A"/>
+  <path d="M500 236h70M560 262h90M510 290h50" stroke="#FCE3D6" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+  <rect x="470" y="70" width="230" height="250" rx="10" fill="none" stroke="#4E1757" stroke-width="8"/>
+  <!-- Cortinas al viento -->
+  <path d="M452 60c30 60 0 150 40 270h-44z" fill="#D4246E" opacity="0.85"/>
+  <path d="M718 60c-34 70 6 160-34 270h44z" fill="#D4246E" opacity="0.85"/>
+  <path d="M440 56h290" stroke="#4E1757" stroke-width="6" stroke-linecap="round"/>
+  <!-- Cama -->
+  <rect x="70" y="250" width="40" height="190" rx="10" fill="#4E1757"/>
+  <rect x="100" y="320" width="320" height="90" rx="16" fill="#fff"/>
+  <rect x="100" y="370" width="320" height="56" rx="12" fill="#B8295F"/>
+  <rect x="120" y="292" width="90" height="44" rx="18" fill="#FCE3D6"/>
+  <rect x="220" y="292" width="90" height="44" rx="18" fill="#FCE3D6"/>
+  <path d="M290 370h130v56H310z" fill="#F27A45"/>
+  <rect x="108" y="426" width="14" height="30" fill="#4E1757"/>
+  <rect x="400" y="426" width="14" height="30" fill="#4E1757"/>
+  <!-- Lámpara de pared -->
+  <path d="M60 120h70l-14 50H74z" fill="#F27A45"/>
+  <path d="M95 170v80" stroke="#4E1757" stroke-width="5"/>
+</svg>

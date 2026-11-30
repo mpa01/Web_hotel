@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" role="img" aria-label="Atardecer en la playa con palmeras">
+  <!-- Ilustración del hero: atardecer, mar, palmeras y dos hamacas. Paleta AI Hotels. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4E1757"/>
+      <stop offset="0.55" stop-color="#B8295F"/>
+      <stop offset="1" stop-color="#F27A45"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B7A76"/>
+      <stop offset="1" stop-color="#22103D"/>
+    </linearGradient>
+    <clipPath id="arch"><path d="M40 420V210a240 210 0 0 1 480 0v210z"/></clipPath>
+  </defs>
+  <g clip-path="url(#arch)">
+    <rect width="560" height="420" fill="url(#sky)"/>
+    <circle cx="280" cy="250" r="78" fill="#FFB38A"/>
+    <circle cx="280" cy="250" r="56" fill="#FFD9C7"/>
+    <rect y="262" width="560" height="160" fill="url(#sea)"/>
+    <g stroke="#FFB38A" stroke-linecap="round" stroke-width="5" opacity="0.85">
+      <path d="M215 285h130"/><path d="M235 305h90"/><path d="M252 325h56"/>
+    </g>
+    <g stroke="#FCE3D6" stroke-linecap="round" stroke-width="3" opacity="0.35">
+      <path d="M70 300h60"/><path d="M420 292h70"/><path d="M110 340h40"/><path d="M400 350h50"/>
+    </g>
+    <path d="M0 380q140-36 280-8t280-12v60H0z" fill="#FCE3D6"/>
+    <path d="M0 398q140-26 280-4t280-10v36H0z" fill="#FFD9C7"/>
+    <!-- Palmera izquierda -->
+    <path d="M118 392c6-70 2-140-22-196" stroke="#22103D" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g fill="#22103D">
+      <path d="M96 196c-34-14-66-6-84 18 30-10 58-8 84-18z"/>
+      <path d="M96 196c-10-30-36-46-66-44 26 10 46 24 66 44z"/>
+      <path d="M96 196c20-26 50-34 78-24-30 2-54 10-78 24z"/>
+      <path d="M96 196c32-4 58 12 70 38-22-18-44-28-70-38z"/>
+      <path d="M96 196c-24 6-40 28-42 54 12-24 24-40 42-54z"/>
+    </g>
+    <!-- Palmera derecha -->
+    <path d="M462 396c-4-58 4-112 26-152" stroke="#22103D" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g fill="#22103D">
+      <path d="M488 244c28-14 56-8 72 12-26-8-48-6-72-12z"/>
+      <path d="M488 244c8-26 30-40 56-38-22 8-40 20-56 38z"/>
+      <path d="M488 244c-18-22-44-28-68-18 26 2 46 8 68 18z"/>
+      <path d="M488 244c-28-2-50 12-60 34 18-16 38-26 60-34z"/>
+    </g>
+    <!-- Hamacas -->
+    <g stroke="#4E1757" stroke-width="4" stroke-linecap="round">
+      <path d="M232 396l22-26h44"/><path d="M300 396l22-26h44"/>
+    </g>
+    <path d="M254 370l-6-16h40l10 16z" fill="#D4246E"/>
+    <path d="M322 370l-6-16h40l10 16z" fill="#F27A45"/>
+  </g>
+</svg>

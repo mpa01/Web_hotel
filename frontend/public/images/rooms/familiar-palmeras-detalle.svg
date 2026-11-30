@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Familiar Palmeras: kit de playa infantil con cubo, pala y pelota">
+  <!-- Detalle: kit de playa para niños sobre la arena, con sombrilla y castillo. -->
+  <rect width="800" height="540" fill="#FFD9C7"/>
+  <circle cx="660" cy="110" r="56" fill="#FFB38A"/>
+  <rect y="190" width="800" height="110" fill="#0B7A76"/>
+  <path d="M60 230h120M300 220h160M540 250h160M180 270h100" stroke="#FCE3D6" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <path d="M0 300q200-30 400 0t400-6v246H0z" fill="#FCE3D6"/>
+  <!-- Sombrilla -->
+  <path d="M150 470V250" stroke="#4E1757" stroke-width="6" stroke-linecap="round"/>
+  <path d="M40 262a110 70 0 0 1 220 0z" fill="#D4246E"/>
+  <path d="M95 262a55 70 0 0 1 110 0z" fill="#F27A45"/>
+  <!-- Cubo y pala -->
+  <path d="M330 380h100l-14 90h-72z" fill="#0B7A76"/>
+  <path d="M336 380q44-50 88 0" fill="none" stroke="#4E1757" stroke-width="5"/>
+  <path d="M460 470l40-110" stroke="#4E1757" stroke-width="6" stroke-linecap="round"/>
+  <path d="M488 352l28 8-10 30-28-8z" fill="#F27A45"/>
+  <!-- Pelota -->
+  <circle cx="620" cy="430" r="44" fill="#fff"/>
+  <path d="M620 386a44 44 0 0 1 0 88" fill="#D4246E"/>
+  <path d="M576 430h88" stroke="#F27A45" stroke-width="10"/>
+  <!-- Castillo de arena -->
+  <path d="M210 470v-50h20v-14h16v14h20v-14h16v14h20v50z" fill="#FFB38A"/>
+  <rect x="244" y="440" width="16" height="30" rx="8" fill="#B8295F"/>
+</svg>

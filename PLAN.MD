@@ -1,7 +1,7 @@
 # PLAN.MD — AI Hotels · Informe de traspaso
 
 > Documento para continuar el desarrollo con Claude Code. Recoge **lo que ha pedido el usuario**, **las decisiones tomadas con él**, **lo que ya está hecho** y **lo que falta**, fase por fase.
-> Fecha del informe: 30/11/2026 · Estado: **fases 1 y 2 de 5 hechas; siguiente: fase 3 (frontend), pendiente de que el usuario confirme la fase 2**.
+> Fecha del informe: 30/11/2026 · Estado: **fases 1, 2 y 3 de 5 hechas; siguiente: fase 4 (panel de administración), pendiente de que el usuario confirme la fase 3**.
 
 ---
 
@@ -24,7 +24,7 @@ Proyecto en: `C:\Users\Mark\DAW26-27\Desarrollo_IA\Web_hotel_playa` (Windows).
 3. **Desarrollar por fases**, en este orden:
    1. Base de datos ✅
    2. Backend ✅
-   3. Frontend ⏳
+   3. Frontend ✅
    4. Panel de administración ⏳
    5. Pagos y emails ⏳
 4. **Al terminar cada fase:** explicar qué se ha hecho y **cómo probarlo**, y esperar confirmación antes de pasar a la siguiente.
@@ -185,9 +185,22 @@ Web_hotel_playa/
 │   ├── routes/api.php, web.php ✅ (17 rutas de la API; grupo /api/admin vacío para la fase 4)
 │   ├── phpunit.xml, tests/TestCase.php ✅
 │   └── tests/Feature/             Auth, Availability, Reservation, Cancellation (31 tests) ✅
-└── frontend/             React + Vite ⏳ (no existe todavía)
-    ├── public/images/             ilustraciones SVG
-    └── src/ api/ components/ context/ i18n/ pages/ pages/admin/ utils/validation/ styles/
+└── frontend/             React + Vite, JavaScript ✅
+    ├── vite.config.js             proxy /api, /sanctum, /storage → 127.0.0.1:8000 (mismo origen)
+    ├── public/images/             hero.svg, palms.svg, rooms/{slug}.svg y {slug}-detalle.svg ✅
+    └── src/
+        ├── api/                   client.js (axios + XSRF + Accept-Language), endpoints.js
+        ├── components/            Layout (+RequireAuth), Header, Footer, SearchForm, RoomTypeCard,
+        │                          AmenityIcon (lucide), booking.jsx (pasos, desglose, cuenta atrás), ui.jsx
+        ├── context/               AuthContext (GET /me), BookingContext (sessionStorage)
+        ├── i18n/                  index.js + locales/es|en|de.json
+        ├── pages/                 Home, RoomTypes, RoomTypeDetail, NotFound
+        │   ├── booking/           StayStep, RoomsStep, ChooseStep, SummaryStep, PaymentStep
+        │   ├── auth/              Login, Register, ForgotPassword, ResetPassword
+        │   ├── account/           MyReservations, ReservationDetail, Profile
+        │   └── admin/             (fase 4)
+        ├── styles/                tokens.css, base.css, layout.css
+        └── utils/                 format.js, apiErrors.js, navigation.js, validation/schemas.js
 ```
 
 ---
@@ -316,23 +329,42 @@ En el entorno de Claude solo se pudo comprobar la **sintaxis** (`php -l` en todo
 ### Fase 2 · Backend ✅
 Hecha: ver §8.
 
-### Fase 3 · Frontend (React + Vite)
-- Crear `frontend/` con Vite, React, react-router, axios, react-i18next, react-hook-form y zod.
-- **Proxy de Vite:** `/api`, `/sanctum` y `/storage` apuntan a `http://127.0.0.1:8000`, para tener el mismo origen y que funcionen las cookies de Sanctum. Hay que comprobar que `dev.mjs` lo arranca.
-- **i18n:** `es.json`, `en.json`, `de.json`, con selector de idioma en la cabecera y el idioma enviado por `Accept-Language`.
-- **Páginas:**
-  - inicio (hero con degradado y buscador), listado de tipos, detalle de tipo con galería y servicios;
-  - flujo de reserva:
-    1. Fechas y huéspedes.
-    2. **¿1 o varias habitaciones?**
-    3. Por cada habitación: tipo y después habitación concreta.
-    4. Datos y resumen.
-    5. Pago (fase 5).
-    6. Confirmación.
-  - login, registro y **Mis reservas** (lista, detalle y cancelación con el importe calculado).
-- Validación en cliente con zod, con los mismos criterios que el servidor.
-- **Crear los SVG** de `public/images/rooms/{slug}.svg` y `{slug}-detalle.svg` para los 5 tipos, más las ilustraciones del hero y de las secciones.
-- Estilos: tokens CSS con la paleta de §9 y mobile-first.
+### Fase 3 · Frontend (React + Vite) ✅ (30/11/2026; **pendiente de que el usuario la confirme**)
+**Decisiones del usuario:** el frontend se escribe en **JavaScript (JSX)**; el pago es un **paso provisional** (reserva pendiente, cuenta atrás de 15 min y un aviso de que la tarjeta llega en la fase 5); las fuentes van **incluidas** con `@fontsource` (Outfit e Inter), no se cargan de Google.
+
+- **Dependencias:** react 18.3, react-router-dom 6, axios, i18next/react-i18next, react-hook-form, zod, @hookform/resolvers, lucide-react, @fontsource/outfit e inter, y vite 5. `package-lock.json` incluido.
+- **Rutas:** `/`, `/habitaciones`, `/habitaciones/:slug`, `/reservar` (1 fechas) → `/reservar/habitaciones` (2 ¿1 o varias?) → `/reservar/eleccion` (3 tipo → habitación → huéspedes) → `/reservar/resumen` (4 datos; exige sesión) → `/reservar/pago/:code` (5), `/entrar`, `/registro`, `/recuperar`, `/reset-password` (la ruta que pone el enlace del email), `/mis-reservas`, `/mis-reservas/:code`, `/perfil`, y 404.
+- **Sesión:** `AuthContext` pregunta `GET /api/me` al cargar. El login y el registro piden antes `/sanctum/csrf-cookie`, y si llega un 419 se pide la cookie otra vez y se repite la petición. `RequireAuth` lleva a `/entrar?volver=…`, y `utils/navigation.js#safeReturnPath` solo admite rutas internas.
+- **Idioma:**
+  - el orden es: el guardado en `localStorage` (`aih.lang`) → el del navegador → `es`;
+  - al iniciar sesión se usa el del perfil, y cambiarlo con sesión abierta hace `PATCH /me` (así los emails salen en ese idioma);
+  - todas las peticiones llevan `Accept-Language`.
+- **Flujo de reserva:**
+  - `BookingContext` se guarda en `sessionStorage` (`aih.booking`), así el cliente puede entrar o registrarse a mitad sin perder nada;
+  - con varias habitaciones, el cliente reparte los huéspedes (máximo = total − ya asignados − 1 por cada habitación sin elegir);
+  - si al crear la reserva llega un 422 `rooms.N.room_id`, se borra esa elección y se pide elegir otra.
+- **Validación en el cliente:** `utils/validation/schemas.js` con las mismas reglas que el servidor (límites copiados de `config/hotel.php` en `LIMITS`). Los mensajes son claves i18n y los errores 422 del servidor se colocan en su campo.
+- **Seguridad:** sin `dangerouslySetInnerHTML`, las peticiones especiales se muestran como texto y no hay tokens en `localStorage`.
+- **Accesibilidad:**
+  - enlace «saltar al contenido», `label` en todos los campos, `aria-invalid` y `aria-describedby`, errores con `role="alert"`;
+  - objetivos táctiles de 44 px y foco visible;
+  - `prefers-reduced-motion`.
+- **Otros cambios:**
+  - `dev.mjs` ya no muestra el aviso DEP0190 de Node (los comandos con shell van en una sola línea);
+  - `.gitignore` incluye `dist/`;
+  - `.claude/launch.json` sirve para la vista previa de Claude Code.
+- **Verificación (navegador integrado de Claude Code):**
+  - portada, catálogo y detalle;
+  - reserva de 2 habitaciones (612 € con temporada baja), con login a mitad que vuelve al resumen;
+  - reserva creada y pantalla de pago con cuenta atrás;
+  - cancelación de una pendiente (0 €) y presupuesto de una confirmada dentro de las 72 h (156 € de penalización y 468 € de reembolso), sin cancelarla;
+  - «Mis reservas» en alemán, registro con email repetido (error en el campo) y nuevo, recuperación de contraseña completa con el enlace del Buzón, 404 y vista móvil con su menú;
+  - `vite build` sin errores. Después se restauraron los datos de prueba.
+- **Incidencia no reproducida:** una vez, tras cambiar el idioma y la vista a móvil, el menú mostró «Entrar» con la sesión abierta. Al recargar volvió a funcionar, y 24 peticiones seguidas a `/api/me` dieron 200. Hay que estar atentos.
+- **Notas para la fase 4:**
+  - `LARGEST_ROOM = 4` en `RoomsStep.jsx` (capacidad del tipo más grande) está fijo: si el admin crea tipos más grandes, el servidor sigue validando bien, pero conviene leerlo de la API;
+  - las notas de las habitaciones solo están en español.
+- **Notas para la fase 5:** `PaymentStep.jsx` está preparado para añadir el formulario de tarjeta; tras pagar hay que llevar a una confirmación (puede reutilizarse `ReservationDetail`).
 
 ### Fase 4 · Panel de administración (`/admin`)
 - CRUD de **tipos de habitación**: textos en los 3 idiomas, servicios, imágenes (subida a `storage/app/public` con validación de tipo y tamaño) y activar o desactivar.
@@ -371,4 +403,4 @@ Hecha: ver §8.
 - **Fase 1:** verificada en Laragon (ver §8).
 - **Laragon:** el PHP 8.3 de Laragon viene sin `zip` ni `pdo_sqlite` (`dev.mjs` detecta que falta `zip`). Si alguien tiene otro MySQL o MariaDB en el 3306, la MySQL de Laragon no arranca.
 - **Git:** el repositorio está en `C:\Users\Mark` (toda la carpeta de usuario), no en el proyecto. Conviene hacer un `git init` dentro de `Web_hotel_playa`.
-- **Imágenes:** las rutas SVG de los seeders apuntan a archivos que todavía no existen (fase 3).
+- **Imágenes:** los SVG ya existen (fase 3).

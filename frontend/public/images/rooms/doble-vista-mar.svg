@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Doble Vista Mar: cama frente a un gran ventanal al mar">
+  <!-- Doble Vista Mar: ventanal de pared a pared con el horizonte. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9C7"/>
+      <stop offset="1" stop-color="#FFB38A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="#FFF1E8"/>
+  <!-- Ventanal -->
+  <rect x="60" y="50" width="680" height="280" rx="12" fill="url(#sky)"/>
+  <circle cx="560" cy="200" r="46" fill="#F27A45" opacity="0.9"/>
+  <rect x="60" y="210" width="680" height="120" fill="#0B7A76"/>
+  <path d="M120 250h120M330 236h160M560 262h120M200 290h90M430 300h140" stroke="#FCE3D6" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M60 50h680v280H60zM287 50v280M513 50v280" fill="none" stroke="#4E1757" stroke-width="8" stroke-linejoin="round"/>
+  <rect y="330" width="800" height="210" fill="#FCE3D6"/>
+  <!-- Cama vista desde atrás, mirando al mar -->
+  <rect x="210" y="360" width="380" height="110" rx="18" fill="#fff"/>
+  <rect x="210" y="410" width="380" height="80" rx="14" fill="#0B7A76"/>
+  <rect x="236" y="336" width="140" height="50" rx="20" fill="#FFD9C7"/>
+  <rect x="424" y="336" width="140" height="50" rx="20" fill="#FFD9C7"/>
+  <rect x="196" y="318" width="408" height="34" rx="10" fill="#4E1757"/>
+</svg>

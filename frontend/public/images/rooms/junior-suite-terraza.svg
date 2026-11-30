@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Junior Suite Terraza: salón abierto a una terraza privada">
+  <!-- Junior Suite Terraza: puerta corredera abierta a la terraza con tumbonas. -->
+  <rect width="800" height="540" fill="#FFF1E8"/>
+  <!-- Exterior visto por la puerta -->
+  <rect x="300" y="60" width="440" height="320" fill="#FFD9C7"/>
+  <circle cx="640" cy="150" r="40" fill="#FFB38A"/>
+  <rect x="300" y="200" width="440" height="80" fill="#0B7A76"/>
+  <path d="M330 236h90M480 226h120M560 256h120" stroke="#FCE3D6" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <rect x="300" y="280" width="440" height="100" fill="#FCE3D6"/>
+  <!-- Tumbona en la terraza -->
+  <path d="M460 340l40-36h130l-10 36z" fill="#D4246E"/>
+  <path d="M470 340v26M610 340v26" stroke="#4E1757" stroke-width="5"/>
+  <!-- Marco de la puerta corredera -->
+  <path d="M300 60h440v320H300zM520 60v320" fill="none" stroke="#4E1757" stroke-width="8"/>
+  <!-- Interior: sofá y mesita -->
+  <rect y="380" width="800" height="160" fill="#FCE3D6"/>
+  <rect x="40" y="300" width="230" height="110" rx="20" fill="#B8295F"/>
+  <rect x="58" y="270" width="194" height="60" rx="18" fill="#D4246E"/>
+  <rect x="56" y="410" width="12" height="30" fill="#4E1757"/>
+  <rect x="242" y="410" width="12" height="30" fill="#4E1757"/>
+  <ellipse cx="200" cy="470" rx="90" ry="18" fill="#4E1757"/>
+  <circle cx="180" cy="452" r="12" fill="#F27A45"/>
+  <!-- Lámpara de pie -->
+  <path d="M60 110h70l-12 46H72z" fill="#F27A45"/>
+  <path d="M95 156v114" stroke="#4E1757" stroke-width="5"/>
+</svg>

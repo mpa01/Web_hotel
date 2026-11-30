@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Doble Vista Mar: balcón con dos sillas mirando al mar">
+  <!-- Detalle: balcón con barandilla, dos sillas y una mesita con café. -->
+  <rect width="800" height="540" fill="#FFD9C7"/>
+  <circle cx="620" cy="140" r="60" fill="#FFB38A"/>
+  <rect y="230" width="800" height="150" fill="#0B7A76"/>
+  <path d="M60 270h140M300 256h200M560 290h160M160 330h120M440 340h120" stroke="#FCE3D6" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+  <rect y="380" width="800" height="160" fill="#FCE3D6"/>
+  <!-- Barandilla -->
+  <path d="M0 300h800" stroke="#4E1757" stroke-width="8"/>
+  <g stroke="#4E1757" stroke-width="5">
+    <path d="M40 300v80M120 300v80M200 300v80M280 300v80M360 300v80M440 300v80M520 300v80M600 300v80M680 300v80M760 300v80"/>
+  </g>
+  <!-- Sillas -->
+  <g fill="#D4246E">
+    <rect x="150" y="380" width="120" height="20" rx="6"/>
+    <rect x="160" y="300" width="20" height="100" rx="6"/>
+  </g>
+  <path d="M162 400v80M262 400v80" stroke="#4E1757" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#F27A45">
+    <rect x="530" y="380" width="120" height="20" rx="6"/>
+    <rect x="620" y="300" width="20" height="100" rx="6"/>
+  </g>
+  <path d="M538 400v80M638 400v80" stroke="#4E1757" stroke-width="6" stroke-linecap="round"/>
+  <!-- Mesita con tazas -->
+  <ellipse cx="400" cy="410" rx="70" ry="14" fill="#4E1757"/>
+  <path d="M400 420v70" stroke="#4E1757" stroke-width="6"/>
+  <rect x="366" y="382" width="24" height="24" rx="5" fill="#fff"/>
+  <rect x="410" y="382" width="24" height="24" rx="5" fill="#fff"/>
+</svg>

@@ -1,0 +1,273 @@
+{
+  "common": {
+    "loading": "Wird geladen…",
+    "guestsCount_one": "{{count}} Gast",
+    "guestsCount_other": "{{count}} Gäste",
+    "nightsCount_one": "{{count}} Nacht",
+    "nightsCount_other": "{{count}} Nächte",
+    "roomsCount_one": "{{count}} Zimmer",
+    "roomsCount_other": "{{count}} Zimmer",
+    "change": "Ändern",
+    "continue": "Weiter",
+    "sending": "Wird gesendet…",
+    "optional": "optional"
+  },
+  "nav": {
+    "home": "AI Hotels, zur Startseite",
+    "menu": "Menü",
+    "main": "Hauptnavigation",
+    "rooms": "Zimmer",
+    "book": "Buchen",
+    "myReservations": "Meine Buchungen",
+    "logout": "Abmelden",
+    "login": "Anmelden",
+    "language": "Sprache",
+    "skip": "Zum Inhalt springen"
+  },
+  "footer": {
+    "tagline": "Ein Strandhotel für Paare – mit Platz für die ganze Familie.",
+    "address": "Paseo Marítimo 1, Costa del Sol (fiktive Adresse)",
+    "stay": "Dein Aufenthalt",
+    "links": "Links",
+    "demo": "Demo-Projekt: Es werden keine echten Zahlungen abgebucht."
+  },
+  "policy": {
+    "times": "Check-in ab {{in}} Uhr · Check-out bis {{out}} Uhr",
+    "freeShort": "Kostenlose Stornierung bis 72 Std. vor Anreise",
+    "free": "Kostenlose Stornierung bis 72 Stunden vor 13:00 Uhr am Anreisetag: Du bekommst 100 % zurück.",
+    "late": "Bei Stornierung weniger als 72 Stunden vorher berechnen wir 25 % und erstatten 75 %."
+  },
+  "home": {
+    "title": "Strandhotel",
+    "tag": "Strandhotel · 40 Zimmer",
+    "headline": "Sonnenuntergänge am Meer, nur für zwei",
+    "lead": "Wach mit dem Rauschen der Wellen auf, frühstücke auf der Terrasse und sieh zu, wie die Sonne im Mittelmeer versinkt. Auch Familien sind willkommen.",
+    "searchTitle": "Wann kommst du?",
+    "features": {
+      "beach": { "title": "Direkt am Strand", "text": "Aus dem Zimmer und schon im Sand. Handtücher und Sonnenschirm in den Suiten inklusive." },
+      "couples": { "title": "Für Paare gemacht", "text": "Ruhige Zimmer, Willkommens-Cava und Terrassen für den Sonnenuntergang." },
+      "cancel": { "title": "Sorgenfrei buchen", "text": "Kostenlose Stornierung bis 72 Stunden vor der Anreise." }
+    },
+    "roomsEyebrow": "Zimmer",
+    "roomsTitle": "Dein Platz am Meer",
+    "allRooms": "Alle ansehen",
+    "policiesEyebrow": "Gut zu wissen",
+    "policiesTitle": "Zeiten und Stornierung"
+  },
+  "search": {
+    "checkIn": "Anreise",
+    "checkOut": "Abreise",
+    "guests": "Gäste",
+    "submit": "Verfügbarkeit prüfen"
+  },
+  "room": {
+    "capacity_one": "Bis zu {{count}} Person",
+    "capacity_other": "Bis zu {{count}} Personen",
+    "amenities": "Inklusivleistungen",
+    "from": "Ab, pro Nacht",
+    "fromPerNight": "Ab, pro Nacht",
+    "priceNote": "Inkl. MwSt. Der Preis hängt von der Saison ab.",
+    "checkAvailability": "Verfügbarkeit prüfen"
+  },
+  "rooms": {
+    "title": "Unsere Zimmer",
+    "eyebrow": "AI Hotels",
+    "lead": "Fünf Zimmertypen – vom gemütlichen Doppelzimmer bis zur Suite mit Whirlpool für den Sonnenuntergang.",
+    "details": "Details ansehen",
+    "back": "Alle Zimmer",
+    "imageAlt": "{{name}}, Bild {{n}}",
+    "gallery": "Bildergalerie"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "home": "Zurück zur Startseite"
+  },
+  "booking": {
+    "stepsLabel": "Buchungsschritte",
+    "steps": {
+      "stay": "Daten",
+      "rooms": "Zimmer",
+      "choose": "Auswahl",
+      "summary": "Übersicht",
+      "payment": "Zahlung"
+    },
+    "nightlyDetail": "Preis pro Nacht ansehen",
+    "total": "Gesamt",
+    "stay": {
+      "title": "Wann möchtest du kommen?",
+      "lead": "Gib deine Reisedaten und die Anzahl der Personen an."
+    },
+    "rooms": {
+      "title": "Buchst du 1 Zimmer oder mehrere?",
+      "one": "1 Zimmer",
+      "oneHint": "Alle Gäste im selben Zimmer.",
+      "many": "Mehrere Zimmer",
+      "manyHint": "Verteile die Gäste auf 2 oder mehr Zimmer mit denselben Daten.",
+      "needMany_one": "Ihr seid mehr, als in ein Zimmer passen: Du brauchst mindestens {{count}} Zimmer.",
+      "needMany_other": "Ihr seid mehr, als in ein Zimmer passen: Du brauchst mindestens {{count}} Zimmer.",
+      "oneGuest": "Mit 1 Gast kann nur 1 Zimmer gebucht werden.",
+      "howMany": "Wie viele Zimmer?",
+      "howManyHint": "Höchstens {{max}} pro Buchung."
+    },
+    "choose": {
+      "titleOne": "Wähle dein Zimmer",
+      "titleMany": "Wähle deine Zimmer",
+      "searching": "Freie Zimmer werden gesucht…",
+      "closed": "Das Hotel ist an diesen Tagen geschlossen",
+      "noneTitle": "An diesen Tagen sind keine Zimmer mehr frei",
+      "noneText": "Versuche es mit anderen Daten oder weniger Gästen.",
+      "otherDates": "Daten ändern",
+      "notEnough_one": "An diesen Tagen ist nicht mehr {{count}} Zimmer frei.",
+      "notEnough_other": "An diesen Tagen sind keine {{count}} Zimmer mehr frei. Versuche es mit weniger Zimmern oder anderen Daten.",
+      "guestsAssigned": "Verteilte Gäste: {{assigned}} von {{total}}",
+      "yourRoom": "Dein Zimmer",
+      "roomN": "Zimmer {{n}}",
+      "choose": "Auswählen",
+      "selected": "Ausgewählt",
+      "roomNumber": "Nr. {{number}} ({{floor}}. Stock)",
+      "pickType": "1. Wähle den Zimmertyp",
+      "stayPrice": "Gesamter Aufenthalt",
+      "left_one": "Noch {{count}} Zimmer frei",
+      "left_other": "Noch {{count}} Zimmer frei",
+      "pickRoom": "2. Wähle dein Zimmer: {{type}}",
+      "guestsInRoom": "Gäste in diesem Zimmer",
+      "guestsInRoomHint": "Platz für bis zu {{max}}.",
+      "confirmRoom": "Dieses Zimmer bestätigen"
+    },
+    "summary": {
+      "title": "Prüfe deine Buchung",
+      "yourDetails": "Deine Daten",
+      "addPhone": "Telefonnummer hinzufügen",
+      "loginNeeded": "Um die Buchung abzuschließen, brauchst du ein Konto. Deine Auswahl bleibt gespeichert, während du dich anmeldest oder registrierst.",
+      "requests": "Besondere Wünsche",
+      "requestsHint": "Ankunftszeit, Babybett, Feiern… Wir tun unser Bestes.",
+      "freeUntil": "Kostenlose Stornierung bis {{date}}, 13:00 Uhr.",
+      "yourStay": "Dein Aufenthalt",
+      "vat": "Inkl. MwSt.",
+      "pickAgain": "Anderes Zimmer wählen",
+      "submit": "Bestätigen und zur Zahlung",
+      "holdNote": "Wir halten die Zimmer 15 Minuten für dich frei, damit du bezahlen kannst."
+    }
+  },
+  "payment": {
+    "title": "Zahlung",
+    "holdLeft": "zum Abschließen der Zahlung",
+    "toPay": "Zu zahlender Betrag",
+    "phaseTitle": "Die Kartenzahlung kommt in Phase 5",
+    "phaseText": "Deine Buchung ist angelegt und die Zimmer sind reserviert. Das (simulierte) Kartenformular wird in Phase 5 des Projekts ergänzt.",
+    "expiredTitle": "Die Zeit zum Bezahlen ist abgelaufen",
+    "expiredText": "Die Zimmer sind wieder für andere Gäste verfügbar. Du kannst eine neue Suche starten.",
+    "viewReservation": "Buchung ansehen",
+    "searchAgain": "Erneut suchen"
+  },
+  "reservations": {
+    "title": "Meine Buchungen",
+    "code": "Buchungscode",
+    "empty": "Du hast noch keine Buchungen.",
+    "upcoming": "Bevorstehend",
+    "past": "Vergangen und storniert",
+    "view": "Ansehen",
+    "cancelledOk": "Buchung storniert",
+    "refundInfo": "Wir erstatten {{amount}} auf die Karte, mit der du bezahlt hast.",
+    "pendingTitle": "Zahlung ausstehend",
+    "pendingText": "Die Zimmer sind bis {{time}} für dich reserviert.",
+    "goToPayment": "Zur Zahlung",
+    "arrival": "Anreise",
+    "from": "ab {{time}} Uhr",
+    "departure": "Abreise",
+    "until": "bis {{time}} Uhr",
+    "stay": "Aufenthalt",
+    "penalty": "Stornogebühr",
+    "refunded": "Erstattet",
+    "freeUntil": "Kostenlose Stornierung bis {{time}}.",
+    "cancel": "Buchung stornieren",
+    "cancelTitle": "Möchtest du wirklich stornieren?",
+    "cancelNothingPaid": "Diese Buchung ist noch nicht bezahlt: Sie wird kostenlos storniert.",
+    "cancelFree": "Du bist innerhalb der kostenlosen Stornofrist: Wir erstatten {{amount}} (100 %).",
+    "cancelLate": "Bis zur Anreise sind es weniger als 72 Stunden: Es fällt eine Gebühr von {{penalty}} (25 %) an und wir erstatten {{refund}}.",
+    "cancelConfirm": "Ja, stornieren",
+    "keep": "Nein, Buchung behalten"
+  },
+  "status": {
+    "pending_payment": "Zahlung ausstehend",
+    "confirmed": "Bestätigt",
+    "cancelled": "Storniert",
+    "checked_in": "Im Aufenthalt",
+    "completed": "Abgeschlossen",
+    "no_show": "Nicht erschienen",
+    "expired": "Abgelaufen"
+  },
+  "fields": {
+    "name": "Vor- und Nachname",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "password": "Passwort",
+    "passwordConfirm": "Passwort wiederholen",
+    "newPassword": "Neues Passwort"
+  },
+  "auth": {
+    "passwordRules": "Mindestens 8 Zeichen, mit Buchstaben und Zahlen.",
+    "backToLogin": "Zurück zur Anmeldung",
+    "login": {
+      "title": "Anmelden",
+      "lead": "Melde dich an, um zu buchen und deine Buchungen zu sehen.",
+      "remember": "Auf diesem Gerät angemeldet bleiben",
+      "submit": "Anmelden",
+      "forgot": "Passwort vergessen?",
+      "noAccount": "Noch kein Konto?"
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "lead": "Ein Konto brauchst du nur zum Buchen und Verwalten deiner Aufenthalte.",
+      "submit": "Konto erstellen",
+      "haveAccount": "Du hast schon ein Konto?"
+    },
+    "forgot": {
+      "title": "Passwort zurücksetzen",
+      "lead": "Gib deine E-Mail-Adresse ein und wir schicken dir einen Link für ein neues Passwort.",
+      "submit": "Link senden",
+      "localNote": "In dieser Testversion werden keine E-Mails verschickt: Der Administrator sieht sie im Test-Postfach des Verwaltungsbereichs."
+    },
+    "reset": {
+      "title": "Neues Passwort",
+      "invalidLink": "Der Link ist ungültig.",
+      "requestNew": "Neuen Link anfordern",
+      "lead": "Wähle ein neues Passwort für {{email}}.",
+      "submit": "Passwort speichern"
+    }
+  },
+  "profile": {
+    "title": "Mein Profil",
+    "saved": "Änderungen gespeichert.",
+    "emailFixed": "Die E-Mail-Adresse kann nicht geändert werden.",
+    "language": "Sprache",
+    "languageHint": "Sprache der Website und der E-Mails, die wir dir schicken.",
+    "save": "Änderungen speichern"
+  },
+  "errors": {
+    "network": "Keine Verbindung zum Server. Läuft das Backend (npm run dev)?",
+    "sessionExpired": "Deine Sitzung ist abgelaufen. Bitte versuche es erneut.",
+    "tooManyAttempts": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+    "notFound": "Wir konnten das Gesuchte nicht finden.",
+    "server": "Es ist ein Serverfehler aufgetreten. Bitte versuche es in ein paar Minuten erneut.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+  },
+  "validation": {
+    "required": "Dieses Feld ist ein Pflichtfeld.",
+    "tooLong": "Der Text ist zu lang.",
+    "email": "Gib eine gültige E-Mail-Adresse ein.",
+    "passwordMin": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+    "passwordLetters": "Das Passwort muss mindestens einen Buchstaben enthalten.",
+    "passwordNumbers": "Das Passwort muss mindestens eine Zahl enthalten.",
+    "phone": "Gib eine gültige Telefonnummer ein (nur Ziffern, Leerzeichen, +, - und Klammern).",
+    "nameMin": "Gib deinen Namen ein (mindestens 2 Zeichen).",
+    "passwordMatch": "Die Passwörter stimmen nicht überein.",
+    "guestsMin": "Es muss mindestens 1 Gast sein.",
+    "guestsMax": "Zu viele Gäste für eine Buchung.",
+    "checkInPast": "Die Anreise darf nicht vor heute liegen.",
+    "checkInTooFar": "Buchungen sind höchstens ein Jahr im Voraus möglich.",
+    "checkOutAfter": "Die Abreise muss nach der Anreise liegen.",
+    "maxNights": "Ein Aufenthalt darf höchstens 30 Nächte dauern."
+  }
+}

@@ -1,0 +1,55 @@
+/*
+ * Tokens de diseño de AI Hotels: paleta «atardecer en Miami» (ver PLAN.MD §9).
+ * Todos los colores, tamaños y sombras salen de aquí: si hay que cambiar el
+ * aspecto de la web, se cambia en este archivo.
+ */
+:root {
+  /* Colores */
+  --c-night: #22103d;          /* fondo del pie y texto sobre el degradado */
+  --c-plum: #4e1757;
+  --c-rose: #b8295f;
+  --c-orange: #f27a45;
+  --c-accent: #d4246e;         /* botones (texto blanco, contraste 6,7:1) */
+  --c-accent-dark: #8f1749;    /* hover de enlaces y botones */
+  --c-text: #23123a;
+  --c-text-muted: #5e5470;
+  --c-text-mid: #4a3a5c;
+  --c-bg: #ffffff;
+  --c-bg-soft: #fff1e8;        /* melocotón claro: fondo de secciones */
+  --c-card: #fce3d6;           /* huecos de imagen */
+  --c-border: #eedfe8;
+  --c-input-border: #c3b5cf;
+  --c-tag: #ffd9c7;            /* paso completado, etiqueta suave */
+  --c-sea: #0b7a76;            /* éxito, confirmación */
+  --c-sea-soft: #e3f4f2;
+  --c-footer-text: #f6dcea;
+  --c-hero-tag: #ffb38a;
+  --c-error-bg: #fcede6;
+  --c-error: #8a2e0b;
+  --c-warning-bg: #fff6dc;
+  --c-warning: #7a5200;
+
+  --gradient-hero: linear-gradient(115deg, #22103d 0%, #4e1757 40%, #b8295f 72%, #f27a45 100%);
+
+  /* Tipografía (incluida en el proyecto con @fontsource: funciona sin internet) */
+  --font-title: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Espaciado y forma */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --shadow-card: 0 1px 2px rgb(34 16 61 / 6%), 0 8px 24px rgb(34 16 61 / 8%);
+  --shadow-pop: 0 12px 40px rgb(34 16 61 / 18%);
+
+  --container: 1120px;
+  --touch: 44px;               /* tamaño mínimo de los objetivos táctiles */
+}

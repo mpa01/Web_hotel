@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Palmeras y sombrilla en la playa">
+  <!-- Ilustración de sección: dos palmeras, sombrilla y sol. -->
+  <circle cx="300" cy="96" r="54" fill="#FFD9C7"/>
+  <circle cx="300" cy="96" r="36" fill="#FFB38A"/>
+  <path d="M0 236q105-30 210-6t210-10v100H0z" fill="#0B7A76" opacity="0.18"/>
+  <path d="M0 262q110-26 220-4t200-8v70H0z" fill="#FCE3D6"/>
+  <path d="M0 284q120-18 220 0t200-6v42H0z" fill="#FFD9C7"/>
+  <g fill="none" stroke="#4E1757" stroke-linecap="round">
+    <path d="M110 272c4-60-2-112-24-150" stroke-width="9"/>
+    <path d="M168 276c-2-44 6-84 26-110" stroke-width="7"/>
+  </g>
+  <g fill="#B8295F">
+    <path d="M86 122c-30-14-58-6-74 14 26-8 50-6 74-14z"/>
+    <path d="M86 122c-8-28-32-42-58-40 22 8 40 22 58 40z"/>
+    <path d="M86 122c18-24 46-30 70-20-26 2-48 8-70 20z"/>
+    <path d="M86 122c28-2 50 12 60 34-18-16-38-26-60-34z"/>
+  </g>
+  <g fill="#D4246E">
+    <path d="M194 166c22-12 46-6 58 10-20-6-38-4-58-10z"/>
+    <path d="M194 166c6-22 24-34 46-32-18 6-32 18-46 32z"/>
+    <path d="M194 166c-16-18-38-22-58-14 22 2 40 6 58 14z"/>
+    <path d="M194 166c-22 0-40 12-48 30 14-14 30-22 48-30z"/>
+  </g>
+  <path d="M300 280V190" stroke="#4E1757" stroke-width="4" stroke-linecap="round"/>
+  <path d="M244 196a56 40 0 0 1 112 0z" fill="#F27A45"/>
+  <path d="M272 196a28 40 0 0 1 56 0z" fill="#FFB38A"/>
+  <rect x="322" y="258" width="40" height="10" rx="5" fill="#D4246E"/>
+</svg>

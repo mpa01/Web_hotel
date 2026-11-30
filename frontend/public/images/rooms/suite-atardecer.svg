@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Suite Atardecer: jacuzzi en la terraza frente al sol poniente">
+  <!-- Suite Atardecer: jacuzzi exterior con el sol poniéndose sobre el mar. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4E1757"/>
+      <stop offset="0.6" stop-color="#B8295F"/>
+      <stop offset="1" stop-color="#F27A45"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" fill="url(#sky)"/>
+  <circle cx="400" cy="270" r="96" fill="#FFB38A"/>
+  <circle cx="400" cy="270" r="70" fill="#FFD9C7"/>
+  <rect y="280" width="800" height="120" fill="#22103D" opacity="0.85"/>
+  <g stroke="#FFB38A" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <path d="M320 304h160M350 330h100M376 356h48"/>
+  </g>
+  <!-- Terraza -->
+  <rect y="400" width="800" height="140" fill="#FCE3D6"/>
+  <!-- Jacuzzi -->
+  <ellipse cx="400" cy="440" rx="230" ry="52" fill="#4E1757"/>
+  <ellipse cx="400" cy="434" rx="206" ry="40" fill="#0B7A76"/>
+  <g fill="#FCE3D6" opacity="0.8">
+    <circle cx="320" cy="430" r="6"/><circle cx="352" cy="440" r="4"/><circle cx="450" cy="426" r="5"/><circle cx="486" cy="440" r="7"/><circle cx="400" cy="446" r="4"/>
+  </g>
+  <!-- Copas de cava -->
+  <g stroke="#FFF1E8" stroke-width="4" stroke-linecap="round">
+    <path d="M640 470v-34M660 470v-34"/>
+  </g>
+  <path d="M628 410h24l-4 26h-16zM648 410h24l-4 26h-16z" fill="#FFD9C7" opacity="0.9"/>
+  <path d="M630 470h20M650 470h20" stroke="#4E1757" stroke-width="4" stroke-linecap="round"/>
+</svg>

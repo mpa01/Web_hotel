@@ -62,13 +62,23 @@ function fail(message, hints = []) {
 
 /** Ejecuta un comando mostrando su salida; si falla, termina con un mensaje. */
 function run(command, args, cwd, errorMessage, hints = []) {
-  const result = spawnSync(command, args, { cwd, stdio: 'inherit', shell: needsShell(command) });
+  const result = needsShell(command)
+    ? spawnSync(shellLine(command, args), { cwd, stdio: 'inherit', shell: true })
+    : spawnSync(command, args, { cwd, stdio: 'inherit' });
   if (result.status !== 0) fail(errorMessage, hints);
 }
 
 /** En Windows, npm es un .cmd y necesita ejecutarse a través de la shell. */
 function needsShell(command) {
   return IS_WINDOWS && command === 'npm';
+}
+
+/**
+ * Con shell, Node pide el comando en una sola línea (pasar args aparte está
+ * desaconsejado). Los argumentos son fijos de este script, sin datos del usuario.
+ */
+function shellLine(command, args) {
+  return [command, ...args].join(' ');
 }
 
 /* ---------- 1. Node y PHP ---------- */
@@ -233,7 +243,9 @@ const children = [];
 
 /** Lanza un proceso y antepone una etiqueta de color a cada línea de su salida. */
 function launch(label, paint, command, args, cwd) {
-  const child = spawn(command, args, { cwd, shell: needsShell(command), env: process.env });
+  const child = needsShell(command)
+    ? spawn(shellLine(command, args), { cwd, shell: true, env: process.env })
+    : spawn(command, args, { cwd, env: process.env });
   const prefix = paint(`[${label}]`);
   const pipe = (stream, out) => {
     let buffer = '';
