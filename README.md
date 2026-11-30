@@ -1,0 +1,173 @@
+# ☀ AI Hotels
+
+Web de reservas de un hotel de playa: los clientes buscan disponibilidad, reservan una o varias habitaciones y gestionan sus reservas; el administrador gestiona habitaciones, precios, temporadas, bloqueos y el calendario de ocupación.
+
+| Parte | Tecnología |
+|---|---|
+| Frontend | React + Vite |
+| Backend | Laravel 12 (API REST) |
+| Base de datos | MySQL / MariaDB |
+| Pagos | Pasarela simulada (no se cobra nada real) |
+| Emails | Buzón de pruebas dentro del panel de administración |
+
+---
+
+## 🚀 Cómo arrancar el proyecto
+
+### Requisitos (solo la primera vez)
+
+Necesitas tres cosas instaladas en el ordenador:
+
+| Programa | Para qué | Dónde conseguirlo |
+|---|---|---|
+| **Node.js 20 o superior** | Ejecuta `npm run dev` y la web React | https://nodejs.org (versión LTS) |
+| **Laragon** con PHP 8.2 o superior | Trae PHP (para Laravel) y MySQL | https://laragon.org |
+| **Visual Studio Code** | Abrir y ver el proyecto | https://code.visualstudio.com |
+
+> Composer **no** hace falta instalarlo: va incluido en `tools/composer.phar`.
+> La primera vez hace falta internet para descargar las dependencias.
+
+### Pasos
+
+1. **Arranca MySQL.** Abre **Laragon** y pulsa **Iniciar todo** (*Start All*). Comprueba en *Menú → PHP → Versión* que está elegida una versión 8.2 o superior. No hace falta mover el proyecto a `C:\laragon\www`: `npm run dev` usa el PHP y el MySQL de Laragon allí donde esté la carpeta.
+2. **Abre el proyecto en VS Code.** Extrae el proyecto si viene comprimido y, en VS Code, `Archivo → Abrir carpeta…` y elige la carpeta del proyecto (la que contiene este README).
+3. **Abre una terminal** en VS Code: menú `Terminal → Nueva terminal` (o `` Ctrl+ñ ``).
+4. **Escribe:**
+
+   ```bash
+   npm run dev
+   ```
+
+   La primera vez tarda unos minutos: instala dependencias, crea la base de datos `ai_hotels`, sus tablas y los datos de prueba. Las siguientes veces arranca en segundos.
+
+5. **Mira la web dentro de VS Code.** Cuando la terminal muestre *«AI Hotels está en marcha»*:
+   - Pulsa `Ctrl+Shift+P`, escribe **Simple Browser: Show** y pulsa Enter.
+   - Pega la dirección que muestra la terminal y pulsa Enter.
+   - (También puedes hacer `Ctrl+clic` en la dirección para abrirla en tu navegador.)
+
+| Dirección | Qué es |
+|---|---|
+| http://localhost:5173 | La web del hotel *(disponible desde la fase 3)* |
+| http://127.0.0.1:8000 | Estado del backend y de la base de datos |
+| http://127.0.0.1:8000/api/health | Lo mismo en formato JSON |
+
+6. **Para pararlo:** pulsa `Ctrl+C` en la terminal.
+
+### Usuarios de prueba
+
+| Rol | Email | Contraseña |
+|---|---|---|
+| Administrador | `admin@aihotels.test` | `Admin1234!` |
+| Cliente (con reservas de ejemplo) | `cliente@aihotels.test` | `Cliente1234!` |
+| Otros clientes | `james@` · `anna@` · `carlos@aihotels.test` | `Cliente1234!` |
+
+### Comandos útiles
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Prepara todo lo que falte y arranca el proyecto |
+| `npm run db:reset` | Borra la base de datos, la vuelve a crear con los datos de prueba y arranca |
+
+### Si algo falla
+
+`npm run dev` comprueba los requisitos y explica qué hacer si falta algo. Los casos más habituales:
+
+| Mensaje | Solución |
+|---|---|
+| *No se encuentra PHP* | Instala Laragon en `C:\laragon`. Si está en otra carpeta, crea la variable de entorno `LARAGON_ROOT` con su ruta. |
+| *Tienes PHP 8.1… y hace falta 8.2* | En Laragon: *Menú → PHP → Versión* y elige una 8.2 o superior. |
+| *A PHP le faltan estas extensiones: zip…* | En Laragon: *Menú → PHP → Extensiones* y marca las que faltan (o en *Menú → PHP → php.ini* borra el `;` de `;extension=zip`). Guarda y repite. |
+| *No se puede conectar con MySQL* | Pulsa **Iniciar todo** en Laragon. Si MySQL no arranca, puede que otro MySQL o MariaDB ocupe el puerto 3306: páralo en `services.msc`. Si tu usuario `root` tiene contraseña, ponla en `DB_PASSWORD` del archivo `backend/.env`. |
+| *Address already in use* / puerto ocupado | Otro programa usa el puerto 8000 o 5173. Ciérralo y repite. |
+| `npm` no se reconoce | Instala Node.js y **cierra y vuelve a abrir VS Code**. |
+
+---
+
+## 📋 Estado del proyecto
+
+| Fase | Contenido | Estado |
+|---|---|---|
+| 1 | Base de datos: migraciones, modelos y datos de prueba | ✅ Hecha |
+| 2 | Backend: API de autenticación, disponibilidad, reservas y cancelaciones | ⏳ |
+| 3 | Frontend React: web pública, reserva y «Mis reservas» (ES/EN/DE) | ⏳ |
+| 4 | Panel de administración | ⏳ |
+| 5 | Pago simulado y emails | ⏳ |
+
+---
+
+## 🏨 El hotel
+
+40 habitaciones en 4 plantas, pensadas sobre todo para parejas:
+
+| Tipo | Capacidad | Habitaciones | Precio base / noche* |
+|---|---|---|---|
+| Doble Brisa | 2 | 12 | 110 € |
+| Doble Vista Mar | 2 | 12 | 145 € |
+| Junior Suite Terraza | 2 | 8 | 195 € |
+| Suite Atardecer | 2 | 4 | 260 € |
+| Familiar Palmeras | 4 | 4 | 210 € |
+
+\* Precios de ejemplo. En temporada baja se aplica un −20 %, en Navidad un +20 % y en verano un +35 %; se cambian desde el panel de administración.
+
+### Reglas de negocio
+
+- **Sin solapes:** una habitación no puede tener dos reservas en las mismas noches. Una reserva ocupa las noches de `check_in` a `check_out − 1`, así que otra puede entrar el mismo día que la anterior sale.
+- **Horarios:** check-in desde las 13:00 y check-out hasta las 11:00.
+- **Cancelación gratuita** hasta 72 h antes de las 13:00 del día de llegada (hora de Madrid). Después se cobra un **25 %** y se devuelve el 75 %.
+- **Reservas sin pagar:** una reserva pendiente de pago retiene las habitaciones 15 minutos.
+- Una reserva puede incluir **una o varias habitaciones** con las mismas fechas.
+
+Todos estos valores están en `backend/config/hotel.php`.
+
+---
+
+## 🗂 Estructura
+
+```
+├── package.json          «npm run dev» lo arranca todo
+├── scripts/dev.mjs       comprueba requisitos, instala, prepara la BD y lanza los servidores
+├── tools/composer.phar   Composer incluido
+├── backend/              Laravel 12 (API)
+│   ├── app/
+│   │   ├── Console/Commands/  app:install (crea la BD, migra y siembra)
+│   │   ├── Enums/             estados de reserva, roles y tipos de pago
+│   │   ├── Models/            modelos Eloquent y sus relaciones
+│   │   └── Services/          lógica de negocio (precios, disponibilidad…)
+│   ├── config/hotel.php       reglas de negocio
+│   └── database/
+│       ├── migrations/        estructura de las tablas
+│       └── seeders/           datos de prueba
+└── frontend/             React + Vite (fase 3)
+```
+
+## 🧱 Modelo de datos
+
+```
+users ─────────────< reservations ─────< reservation_rooms >───── rooms >──── room_types
+                          │                                         │            │  ├── room_type_translations (es/en/de)
+                          ├──< payments                             │            │  ├── room_type_images
+                          └──< email_logs                           │            │  ├── amenity_room_type >── amenities ── amenity_translations
+                                                                    │            │  └── season_prices >── seasons
+                                                     date_blocks >──┘ (o todo el hotel si room_id es NULL)
+```
+
+| Tabla | Qué guarda |
+|---|---|
+| `users` | Clientes y administradores. Contraseña cifrada con bcrypt. |
+| `room_types` + `room_type_translations` | Tipos de habitación y sus textos en ES/EN/DE |
+| `room_type_images` | Imágenes de cada tipo |
+| `amenities` + `amenity_translations` + `amenity_room_type` | Servicios incluidos y qué tipos los tienen |
+| `rooms` | Las 40 habitaciones físicas (número, planta, notas) |
+| `seasons` + `season_prices` | Temporadas y precio por noche de cada tipo en cada una |
+| `date_blocks` | Fechas bloqueadas de una habitación o de todo el hotel |
+| `reservations` | Reserva: código, cliente, fechas, estado, importes |
+| `reservation_rooms` | Habitaciones de cada reserva, con el precio desglosado por noche |
+| `payments` | Cobros y reembolsos simulados (solo los 4 últimos dígitos de la tarjeta) |
+| `email_logs` | Emails enviados, para el Buzón de pruebas |
+
+## 🔒 Seguridad
+
+- Contraseñas cifradas con **bcrypt**.
+- **Inyección SQL:** todas las consultas usan Eloquent o el Query Builder con parámetros enlazados. El único SQL escrito a mano (crear la base de datos) valida el nombre antes.
+- **XSS:** React y Blade escapan siempre el contenido mostrado.
+- El rol de usuario no se puede asignar desde un formulario (no es asignable en masa).

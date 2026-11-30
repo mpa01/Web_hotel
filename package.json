@@ -1,0 +1,13 @@
+{
+  "name": "ai-hotels",
+  "private": true,
+  "description": "AI Hotels: web de reservas de un hotel de playa (React + Laravel + MySQL)",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "db:reset": "node scripts/dev.mjs --fresh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

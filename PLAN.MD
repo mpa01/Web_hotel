@@ -1,0 +1,374 @@
+# PLAN.MD — AI Hotels · Informe de traspaso
+
+> Documento para continuar el desarrollo con Claude Code. Recoge **lo que ha pedido el usuario**, **las decisiones tomadas con él**, **lo que ya está hecho** y **lo que falta**, fase por fase.
+> Fecha del informe: 30/11/2026 · Estado: **fase 1 de 5 verificada en Laragon; siguiente: fase 2**.
+
+---
+
+## 1. Resumen
+
+Web de reservas para **AI Hotels**, un hotel de playa de **40 habitaciones** orientado sobre todo a **parejas**, pero que también admite familias.
+
+- **Stack:** React (frontend), Laravel 12 (API), MySQL (base de datos).
+- **Pagos:** pasarela simulada.
+- **Despliegue:** solo en local. Cualquiera que reciba el proyecto debe poder abrirlo en VS Code, ejecutar `npm run dev` y ver la web en el navegador integrado de VS Code.
+
+Proyecto en: `C:\Users\Mark\DAW26-27\Desarrollo_IA\Web_hotel_playa` (Windows).
+
+---
+
+## 2. Cómo quiere trabajar el usuario (obligatorio)
+
+1. **Antes de escribir código, hacer las preguntas necesarias.** Hecho para el proyecto en general (ver §4). Si surge una duda nueva en una fase, preguntar antes de suponer.
+2. **Proponer modelo de datos y estructura de carpetas y esperar aprobación.** Hecho y **aprobado** (ver §6 y §7).
+3. **Desarrollar por fases**, en este orden:
+   1. Base de datos ✅
+   2. Backend ⏳
+   3. Frontend ⏳
+   4. Panel de administración ⏳
+   5. Pagos y emails ⏳
+4. **Al terminar cada fase:** explicar qué se ha hecho y **cómo probarlo**, y esperar confirmación antes de pasar a la siguiente.
+5. **Código comentado y bien organizado.** Los comentarios van en español.
+6. Responder al usuario **en español**.
+
+---
+
+## 3. Requisitos originales del usuario
+
+### Hotel
+- Nombre: **AI Hotels** · 40 habitaciones · Tipo: **playa**.
+
+### Stack
+- Frontend: **React** · Backend: **Laravel** · Base de datos: **MySQL**.
+- Pago: **simulado**.
+- Despliegue: **solo local**, para que cualquiera que reciba el proyecto pueda ver que funciona.
+
+### Funcionalidades del cliente
+- Buscar disponibilidad por fechas y nº de huéspedes.
+- Ver el listado y el detalle de las habitaciones (fotos, precio, servicios incluidos).
+- Registrarse e iniciar sesión.
+- Recibir un email de confirmación al reservar.
+- Ver y cancelar sus reservas.
+
+### Funcionalidades del administrador
+- CRUD de habitaciones y de tipos de habitación.
+- Gestionar precios, incluidas las temporadas.
+- Ver las reservas en un calendario y cambiar su estado.
+- Bloquear fechas.
+
+### Reglas de negocio
+- No puede haber 2 reservas solapadas de la misma habitación.
+- Check-in a las **13:00**, check-out a las **11:00**.
+- Cancelación gratuita hasta **72 h** antes.
+- Si se cancela con menos de 72 h, se cobra el **25 %** de la reserva.
+
+### Diseño
+- **Responsive, mobile-first.**
+- Idiomas: **español, inglés y alemán**.
+- Estilo: **minimalista**.
+
+### Requisitos técnicos
+- Validación **en cliente y en servidor**.
+- Contraseñas cifradas y protección contra **inyección SQL** y **XSS**.
+- Código comentado y bien organizado.
+
+---
+
+## 4. Decisiones acordadas con el usuario
+
+| # | Tema | Decisión |
+|---|---|---|
+| 1 | Arquitectura | **Dos proyectos separados**: `frontend/` (React + Vite) y `backend/` (Laravel como API REST). Login con **Sanctum en modo SPA**: cookies de sesión y CSRF, no tokens en localStorage. |
+| 2 | Arranque | **Un solo comando:** `npm run dev` desde la raíz, en la terminal de VS Code. La web se ve en el navegador integrado (*Simple Browser*). **No usar Docker.** |
+| 2b | Requisitos del equipo | Hace falta Node 20+ y **Laragon** (PHP 8.2+ y MySQL). **Solo Laragon, sin XAMPP como alternativa** (decidido el 30/11/2026). `dev.mjs` usa el PHP activo de Laragon (`usr/laragon.ini`) y la MySQL de Laragon; el proyecto **no** se mueve a `C:\laragon\www` ni usa virtual hosts: el backend sigue con `php artisan serve`. Composer va incluido en `tools/composer.phar`. Equipo del usuario: Node 26.11, Laragon con PHP 8.3.13 (también 8.1.10, que no vale) y MySQL 8.0.30. |
+| 3 | Tests | Tests de backend para las reglas críticas: solapes, precios por temporada y penalización por cancelación. |
+| 4 | Reparto de habitaciones | Enfocado a parejas sin dejar fuera a las familias (ver §5). |
+| 5 | Elección de habitación | El cliente **elige un tipo** y después el sistema le **muestra las habitaciones disponibles de ese tipo** para elegir una concreta. |
+| 6 | Precios | Precio por noche y por tipo, **sin suplemento por persona**. Las temporadas son rangos de fechas con precio propio; las noches sin temporada usan el precio base. Euros con IVA incluido. |
+| 7 | Bloqueos | Por **habitación concreta**, con opción de bloquear **todo el hotel** (`room_id = NULL`). |
+| 8 | Pago | Pago simulado del **100 % al reservar**, con un formulario de tarjeta falso: una tarjeta de prueba aprueba y otra rechaza (sugerencia: `4242 4242 4242 4242` OK y `4000 0000 0000 0002` rechazada). Si cancela con **más de 72 h** antes de las **13:00 del día de llegada** (hora de Madrid), se devuelve el 100 %. Con menos, penalización del 25 % y devolución del 75 %. |
+| 9 | Reservas | Hay que **estar registrado para reservar**. **Antes de reservar se pregunta si la reserva será de 1 habitación o de varias.** Todas las habitaciones de una reserva comparten fechas. |
+| 10 | Estados de reserva | Pendiente de pago, confirmada, cancelada, en curso (check-in hecho), completada y no presentado. |
+| 11 | Roles | Un solo rol de **administrador**, con un usuario admin creado de serie. |
+| 12 | Idiomas | Se traduce la **interfaz y también el contenido** que gestiona el admin (textos de tipos y servicios en ES/EN/DE). Los emails salen en el idioma del cliente. |
+| 13 | Estilo visual | **Paleta "GTA VI" / atardecer en Miami con diseño minimalista** (ver §9). Aire de playa. |
+| 14 | Imágenes | El usuario **no tiene fotos**. Se acordó crear **ilustraciones vectoriales SVG minimalistas** con la paleta, no fotografías. El admin podrá subir fotos reales después. |
+| 15 | Ubicación | El proyecto se escribe directamente en la carpeta del usuario indicada en §1. |
+| — | Emails en local | Sin Mailpit: los emails **no se envían**. Se guardan en la tabla `email_logs` y se ven en un **"Buzón de pruebas"** del panel de admin (`MAIL_MAILER=log`, más un listener que guarda el HTML). |
+| — | Retención | Una reserva pendiente de pago **retiene las habitaciones 15 minutos**. Caduca sola: el scope `occupying()` ignora las pendientes con `expires_at` pasado, así que no hace falta un cron. |
+
+---
+
+## 5. El hotel: tipos y habitaciones (datos de prueba)
+
+| Tipo (slug) | Capacidad | Nº | m² | Precio base* | Plantas |
+|---|---|---|---|---|---|
+| Doble Brisa (`doble-brisa`) | 2 | 12 | 22 | 110 € | 101-108, 201-204 |
+| Doble Vista Mar (`doble-vista-mar`) | 2 | 12 | 24 | 145 € | 205-208, 301-308 |
+| Junior Suite Terraza (`junior-suite-terraza`) | 2 | 8 | 34 | 195 € | 309-310, 401-406 |
+| Suite Atardecer (`suite-atardecer`) | 2 | 4 | 45 | 260 € | 407-410 |
+| Familiar Palmeras (`familiar-palmeras`) | 4 | 4 | 40 | 210 € | 109-110, 209-210 |
+
+\* Precios de ejemplo, editables desde el admin. Temporadas sembradas para el año actual y el siguiente:
+- baja invierno (07/01–31/03): ×0,80
+- alta verano (15/06–15/09): ×1,35
+- baja otoño (01/11–20/12): ×0,80
+- Navidad (21/12–06/01): ×1,20
+
+---
+
+## 6. Modelo de datos (aprobado e implementado)
+
+```
+users ──< reservations ──< reservation_rooms >── rooms >── room_types
+              ├──< payments                        │          ├── room_type_translations (es/en/de)
+              └──< email_logs                      │          ├── room_type_images
+                                                   │          ├── amenity_room_type >── amenities ── amenity_translations
+                                                   │          └── season_prices >── seasons
+                                    date_blocks >──┘  (room_id NULL = todo el hotel)
+```
+
+| Tabla | Campos clave |
+|---|---|
+| `users` | name, email (único), password (bcrypt), phone, locale (es/en/de), role (`customer`/`admin`; **no asignable en masa**) |
+| `password_reset_tokens` | estándar de Laravel |
+| `room_types` | slug (único), capacity, size_m2, base_price, is_active, sort_order |
+| `room_type_translations` | room_type_id, locale, name, short_description, description, bed_description · único (room_type_id, locale) |
+| `room_type_images` | room_type_id, path, is_cover, sort_order. Si `path` empieza por `images/`, es una ilustración servida por el frontend; si no, una foto en `storage/app/public` |
+| `amenities` / `amenity_translations` / `amenity_room_type` | code, icon (nombre de icono para el frontend) · nombre traducido · pivote N:M |
+| `rooms` | room_type_id (restrict), number (único), floor, notes, is_active |
+| `seasons` / `season_prices` | name, start_date, end_date (incluidas) · season_id, room_type_id, price_per_night · único (season_id, room_type_id). **No solapar temporadas**: validar en el servidor |
+| `date_blocks` | room_id (nullable), start_date, end_date (noches incluidas), reason, created_by |
+| `reservations` | code (`AIH-XXXXXX`), user_id, check_in, check_out, guests, status, total_amount, penalty_amount, refunded_amount, locale, special_requests, expires_at, confirmed_at, cancelled_at |
+| `reservation_rooms` | reservation_id, room_id, room_type_id, guests, price_total, nightly_prices (JSON `[{date, price, season}]`) · único (reservation_id, room_id) |
+| `payments` | reservation_id, type (`charge`/`refund`), status (`succeeded`/`failed`), amount, card_brand, card_last4, reference (único), failure_reason. **Nunca se guarda el número completo de la tarjeta** |
+| `email_logs` | to_email, subject, html_body, reservation_id |
+
+**Semántica de fechas:**
+- Una reserva ocupa las noches `[check_in, check_out)`.
+- Dos reservas se solapan si `a.check_in < b.check_out` y `a.check_out > b.check_in`.
+- Un bloqueo cubre las noches `[start_date, end_date]`; afecta a una estancia si `start_date < check_out` y `end_date >= check_in`.
+
+---
+
+## 7. Estructura de carpetas (aprobada)
+
+```
+Web_hotel_playa/
+├── PLAN.MD               este documento
+├── README.md             incluye «Cómo arrancar el proyecto» (pedido por el usuario)
+├── package.json          scripts: dev, db:reset
+├── scripts/dev.mjs       orquestador de npm run dev (sin dependencias)
+├── tools/composer.phar   Composer incluido
+├── backend/              Laravel 12 (API)
+│   ├── app/
+│   │   ├── Console/Commands/      InstallCommand (app:install) ✅
+│   │   ├── Enums/                 UserRole, ReservationStatus, PaymentType, PaymentStatus ✅
+│   │   ├── Http/Controllers/Api/  cliente: auth, tipos, disponibilidad, reservas, pago ⏳
+│   │   ├── Http/Controllers/Api/Admin/  CRUDs, temporadas, bloqueos, calendario, buzón ⏳
+│   │   ├── Http/Requests/         validación en servidor ⏳
+│   │   ├── Http/Resources/        formato de las respuestas JSON ⏳
+│   │   ├── Http/Middleware/       SetLocale, EnsureAdmin ⏳
+│   │   ├── Models/ (+ Concerns/HasTranslations) ✅
+│   │   ├── Policies/              ReservationPolicy ⏳
+│   │   ├── Services/              PricingService ✅ · AvailabilityService, ReservationService,
+│   │   │                          CancellationPolicy, FakePaymentGateway ⏳
+│   │   └── Mail/                  ReservationConfirmed, ReservationCancelled ⏳
+│   ├── config/hotel.php           reglas de negocio ✅
+│   ├── database/migrations, seeders ✅
+│   ├── lang/es, en, de ⏳
+│   ├── resources/views/           status.blade.php ✅ · emails/ ⏳
+│   ├── routes/api.php, web.php ✅ (solo /api/health y la página de estado)
+│   └── tests/Feature/ ⏳
+└── frontend/             React + Vite ⏳ (no existe todavía)
+    ├── public/images/             ilustraciones SVG
+    └── src/ api/ components/ context/ i18n/ pages/ pages/admin/ utils/validation/ styles/
+```
+
+---
+
+## 8. Lo que ya está hecho
+
+### Prototipo visual (antes de empezar el código)
+- Prototipo interactivo publicado como artefacto de diseño en claude.ai: https://claude.ai/artifact/XsbeThn5n62URLY9jMQrVd
+- Muestra la página de inicio, el buscador, el listado de habitaciones, el formulario de datos y la confirmación, con la paleta GTA VI.
+- El usuario dio el visto bueno a la dirección. Usaba el nombre provisional "Hotel Alba": en el producto real es **AI Hotels**.
+
+### Fase 1 · Base de datos ✅ (entregada; **pendiente de que el usuario la ejecute**)
+- `package.json` raíz y `scripts/dev.mjs`. Al ejecutar `npm run dev`:
+  1. Comprueba Node 20+ y busca PHP en `PHP_BINARY`, en el PATH o en `C:\xampp\php\php.exe`.
+  2. Comprueba PHP 8.2+ y las extensiones (`pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `tokenizer`, `ctype`, `dom`, y `zip` si falta vendor). Si falta alguna, explica cómo activarla en `php.ini`.
+  3. Copia `.env.example` a `.env` si no existe, ejecuta `composer install` con el phar incluido y `key:generate` si `APP_KEY` está vacío.
+  4. Ejecuta `php artisan app:install` (con `--fresh` en `npm run db:reset`): crea la base de datos con PDO si falta (el nombre se valida con una regex), migra y siembra solo si no hay usuarios, y hace `storage:link`.
+  5. Instala las dependencias de `frontend/` si existe.
+  6. Lanza `php artisan serve` (127.0.0.1:8000) y `npm run dev` del frontend (5173), con prefijos de color en la salida. Muestra un banner con las URLs y el truco de *Simple Browser*. `Ctrl+C` para todo; en Windows se usa `taskkill /T`.
+- **Esqueleto de Laravel 12 escrito a mano**, porque en el entorno de Claude no había red:
+  - `artisan`, `bootstrap/app.php` (con `statefulApi()`), `bootstrap/providers.php`, `public/index.php` y las carpetas de `storage/`;
+  - **sin carpeta `config/` salvo `hotel.php`**: se usan los valores por defecto del framework;
+  - `composer.json`: `laravel/framework ^12`, `laravel/sanctum ^4`, `laravel/tinker`, y en dev `fakerphp/faker` y `phpunit ^11.5`. **No hay `composer.lock`.**
+- `.env.example`:
+  - `DB_*` con los valores por defecto de XAMPP (root sin contraseña, base de datos `ai_hotels`);
+  - `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`, `MAIL_MAILER=log`;
+  - `SANCTUM_STATEFUL_DOMAINS=localhost:5173,127.0.0.1:5173`, `APP_LOCALE=es`, `FRONTEND_URL`.
+- 9 migraciones, 4 enums y 13 modelos con relaciones y scopes:
+  - `Reservation::occupying()` y `overlapping()`, `DateBlock::overlappingStay()`, `Season::touching()`, `Reservation::generateCode()`;
+  - `ReservationStatus::allowedTransitions()`, y el trait `HasTranslations` (`translation()` y `translated()` con alternativa en `es`).
+- `PricingService::quote(type, in, out)` calcula el precio noche a noche en céntimos, con la temporada de cada noche o el precio base.
+- **Seeders:**
+  - 5 usuarios;
+  - 16 servicios y 5 tipos de habitación, con traducciones ES/EN/DE;
+  - 2 imágenes por tipo: `images/rooms/{slug}.svg` y `{slug}-detalle.svg`. **Los SVG todavía no existen**: crearlos en la fase 3;
+  - 40 habitaciones con notas, temporadas de 2 años y un bloqueo en la habitación 205 (hoy+10 a hoy+14);
+  - unas 60 reservas de ejemplo con `mt_srand(2026)`. El usuario cliente tiene una de cada caso: estancia pasada, reserva de 2 habitaciones, reserva dentro de las 72 h y reserva cancelada.
+- Página de estado en `GET /` (Blade con la paleta) y `GET /api/health` (JSON): número de filas por tabla y tipos de habitación.
+- README con **"Cómo arrancar el proyecto"** (pedido explícitamente), usuarios de prueba, solución de problemas, reglas, modelo y seguridad.
+
+### Usuarios de prueba
+| Rol | Email | Contraseña |
+|---|---|---|
+| Admin | `admin@aihotels.test` | `Admin1234!` |
+| Cliente | `cliente@aihotels.test` | `Cliente1234!` |
+| Otros clientes | `james@`, `anna@`, `carlos@aihotels.test` | `Cliente1234!` |
+
+### ⚠️ Verificación pendiente
+En el entorno de Claude solo se pudo comprobar la **sintaxis** (`php -l` en todos los archivos, `node --check`, `composer validate`) y el arranque de `dev.mjs` hasta `composer install`. **No se han ejecutado las migraciones ni los seeders.** Primera tarea en Claude Code:
+1. `cd backend && php ../tools/composer.phar install` (o `npm run dev` desde la raíz).
+2. `php artisan app:install`, y corregir cualquier error.
+3. Revisar que `GET /` muestra 40 habitaciones, 5 tipos y las reservas.
+4. Sugerencia: generar y añadir `composer.lock` para instalaciones reproducibles.
+
+**Revisión estática del 30/11/2026 (sin poder ejecutar PHP en el equipo del usuario):** se repasaron todos los archivos de la fase 1 y se corrigió:
+- `DemoReservationSeeder`: `created_at`/`confirmed_at` podían quedar en el futuro en las reservas lejanas, y `cancelled_at` también. Ahora nunca pasan de «ahora».
+- `dev.mjs`: si en el PATH había un PHP antiguo, se quedaba con él aunque existiera el de XAMPP. Ahora sigue buscando hasta encontrar un PHP 8.2+.
+- `composer.json`: `config.platform.php = 8.2.0`, para que el `composer.lock` que se genere en el primer `composer install` sirva en cualquier PHP 8.2+. **Conservar ese `composer.lock`** (no está en `.gitignore`).
+
+**Ejecución real del 30/11/2026 en el equipo del usuario (con el PHP 8.2 de XAMPP y un servicio MariaDB de Windows):** `composer install` correcto (ya existe `composer.lock`), `key:generate`, 9 migraciones, 7 seeders y `storage:link` sin errores. `/` responde 200 y `/api/health` muestra 5 usuarios, 5 tipos, 40 habitaciones, 8 temporadas, 1 bloqueo, 64 reservas y 71 pagos.
+
+**Cambio a Laragon (30/11/2026):** `dev.mjs`, README, `.env.example`, `InstallCommand` y `status.blade.php` ya hablan solo de Laragon. Hecho:
+1. Se ha retirado el servicio MariaDB y ahora el 3306 lo usa la MySQL 8.0.30 de Laragon.
+2. En `C:\laragon\bin\php\php-8.3.13-nts-Win32-vs16-x64\php.ini` se han activado `zip`, `pdo_sqlite` y `sqlite3`. La copia del original está en `php.ini.bak-aihotels`.
+3. Se ha ejecutado `app:install --fresh` en la MySQL de Laragon sin errores.
+4. **Comprobaciones de integridad, todas a 0 errores:** solapes, reservas dentro de bloqueos, fechas, totales frente a habitaciones, capacidad, huéspedes, tipo de cada habitación, fechas en el futuro, penalización más reembolso, cobros y reembolsos, últimos 4 dígitos de la tarjeta, desglose por noche, temporadas solapadas y traducciones. El precio de `doble-brisa` del 30/03 al 02/04 con cambio de temporada da 88 + 88 + 110 = 286 €, que es lo correcto.
+5. `npm run dev` elige el PHP 8.3.13 de Laragon aunque haya otro PHP (el de XAMPP) en el PATH, prepara la base de datos y arranca el backend: `/` responde 200 y `/api/health` funciona.
+
+**✅ Fase 1 verificada.** Siguiente paso: fase 2.
+
+---
+
+## 9. Diseño
+
+- **Estilo:** minimalista, mucho espacio en blanco, aire de playa, mobile-first.
+- **Paleta "GTA VI" / atardecer en Miami** (contrastes comprobados):
+
+| Uso | Color |
+|---|---|
+| Degradado del hero | `linear-gradient(115deg, #22103D 0%, #4E1757 40%, #B8295F 72%, #F27A45 100%)` |
+| Acento: botones y elementos activos (texto blanco, contraste 6,7:1) | `#D4246E` · hover de enlaces `#8F1749` |
+| Texto principal | `#23123A` |
+| Texto secundario | `#5E5470` · intermedio `#4A3A5C` |
+| Fondo de secciones | `#FFF1E8` (melocotón claro) |
+| Huecos de imagen y tarjetas | `#FCE3D6` |
+| Bordes | `#EEDFE8` · bordes de inputs `#C3B5CF` |
+| Paso completado o etiqueta suave | `#FFD9C7` |
+| Turquesa (agua, confirmación, éxito) | `#0B7A76` |
+| Pie de página | fondo `#22103D`, texto `#F6DCEA` |
+| Etiqueta del hero | `#FFB38A` |
+| Error | fondo `#FCEDE6`, texto `#8A2E0B` |
+
+- **Tipografía del prototipo:** Outfit (títulos) e Inter (texto), de Google Fonts.
+- **Ilustraciones:** SVG minimalistas con la paleta (playa, palmeras, mar, cada tipo de habitación). Sin fotografías generadas, sin logos ni elementos de marca de GTA: solo la inspiración de color.
+- **Accesibilidad:** botones y enlaces reales, `label` en todos los inputs, objetivos táctiles de 44 px o más y contraste AA.
+
+---
+
+## 10. Lo que falta, fase por fase
+
+### Fase 2 · Backend (API REST)
+- **Middleware y configuración:**
+  - `SetLocale` lee `Accept-Language` o `?lang=` (es/en/de);
+  - `EnsureAdmin` protege las rutas de administración;
+  - límite de intentos en el login.
+- **Autenticación (Sanctum SPA):**
+  - `GET /sanctum/csrf-cookie`;
+  - `POST /api/register`, `POST /api/login`, `POST /api/logout`, `GET /api/me`, `PATCH /api/me` (idioma y teléfono);
+  - validación con Form Requests: contraseña de 8 o más caracteres con letras y números, email único;
+  - posible: recuperar contraseña.
+- **Catálogo:**
+  - `GET /api/room-types` (traducidos, con portada, servicios y "desde X €");
+  - `GET /api/room-types/{slug}` (detalle e imágenes).
+- **Disponibilidad (`AvailabilityService`):**
+  - `GET /api/availability?check_in&check_out&guests&rooms=N` devuelve los tipos con habitaciones libres, su capacidad y el precio total (con `PricingService`);
+  - `GET /api/availability/{slug}/rooms?check_in&check_out` devuelve las **habitaciones concretas libres** de ese tipo (número, planta y notas);
+  - se excluyen las reservas que ocupan, los bloqueos de habitación y de hotel, y las habitaciones inactivas.
+- **Reservas (`ReservationService`):**
+  - `POST /api/reservations` con `{check_in, check_out, rooms: [{room_id, guests}], special_requests}`;
+  - todo dentro de `DB::transaction` con `lockForUpdate()` sobre las habitaciones, volviendo a comprobar los solapes;
+  - la reserva se crea en `pending_payment` con `expires_at = now + 15 min`;
+  - se valida la capacidad por habitación, el máximo de habitaciones (`config('hotel.max_rooms_per_reservation')`), que la llegada sea hoy o posterior y que la salida sea posterior a la llegada.
+- **Mis reservas:**
+  - `GET /api/reservations` y `GET /api/reservations/{code}` (con `ReservationPolicy`: solo el propietario o un admin);
+  - `GET /api/reservations/{code}/cancellation-quote` muestra el importe a devolver antes de cancelar;
+  - `POST /api/reservations/{code}/cancel`.
+- **`CancellationPolicy`:**
+  - fecha límite = `check_in 13:00 Europe/Madrid − 72 h`;
+  - antes de la fecha límite se devuelve el 100 %; después, penalización del 25 % y reembolso del 75 %;
+  - solo se pueden cancelar reservas confirmadas o pendientes.
+- **Resources JSON y mensajes de validación** traducidos en `lang/es|en|de`.
+- **Tests Feature (PHPUnit con SQLite en memoria):** solapes (incluida la frontera del mismo día de salida y entrada), bloqueos, precio con cambio de temporada a mitad de estancia, cancelación justo antes y justo después de las 72 h, y que un cliente no puede ver reservas ajenas. Añadir `phpunit.xml` y `tests/TestCase.php`.
+
+### Fase 3 · Frontend (React + Vite)
+- Crear `frontend/` con Vite, React, react-router, axios, react-i18next, react-hook-form y zod.
+- **Proxy de Vite:** `/api`, `/sanctum` y `/storage` apuntan a `http://127.0.0.1:8000`, para tener el mismo origen y que funcionen las cookies de Sanctum. Hay que comprobar que `dev.mjs` lo arranca.
+- **i18n:** `es.json`, `en.json`, `de.json`, con selector de idioma en la cabecera y el idioma enviado por `Accept-Language`.
+- **Páginas:**
+  - inicio (hero con degradado y buscador), listado de tipos, detalle de tipo con galería y servicios;
+  - flujo de reserva:
+    1. Fechas y huéspedes.
+    2. **¿1 o varias habitaciones?**
+    3. Por cada habitación: tipo y después habitación concreta.
+    4. Datos y resumen.
+    5. Pago (fase 5).
+    6. Confirmación.
+  - login, registro y **Mis reservas** (lista, detalle y cancelación con el importe calculado).
+- Validación en cliente con zod, con los mismos criterios que el servidor.
+- **Crear los SVG** de `public/images/rooms/{slug}.svg` y `{slug}-detalle.svg` para los 5 tipos, más las ilustraciones del hero y de las secciones.
+- Estilos: tokens CSS con la paleta de §9 y mobile-first.
+
+### Fase 4 · Panel de administración (`/admin`)
+- CRUD de **tipos de habitación**: textos en los 3 idiomas, servicios, imágenes (subida a `storage/app/public` con validación de tipo y tamaño) y activar o desactivar.
+- CRUD de **habitaciones**: número, planta, notas y activa. No se puede borrar una habitación con reservas, porque la clave foránea es `restrict`.
+- CRUD de **servicios** (amenities) en los 3 idiomas.
+- **Temporadas y precios**: rangos de fechas sin solaparse y precio por tipo.
+- **Bloqueos de fechas**, por habitación o de todo el hotel. Avisar si hay reservas afectadas.
+- **Calendario**: planning propio con habitaciones en filas y días en columnas, sin librerías de pago. Muestra reservas por estado y bloqueos, con filtros por tipo y rango.
+- **Reservas**: listado con filtros y cambio de estado según `ReservationStatus::allowedTransitions()`.
+- **Buzón de pruebas**: lista de `email_logs` y vista del HTML.
+
+### Fase 5 · Pagos y emails
+- `FakePaymentGateway`:
+  - valida Luhn, fecha de caducidad y CVC;
+  - la tarjeta `4242…` aprueba y la `4000 0000 0000 0002` rechaza;
+  - guarda solo la marca y los 4 últimos dígitos; los reembolsos son movimientos `refund`.
+- `POST /api/reservations/{code}/pay`: si la reserva sigue `pending_payment` y no ha caducado, se cobra y pasa a `confirmed`.
+- **Emails** (Blade, en el idioma de la reserva): confirmación de reserva y confirmación de cancelación con los importes. Un listener de `MessageSent` guarda una copia en `email_logs` para el Buzón de pruebas.
+- Página de pago en el frontend: formulario de tarjeta con validación y mensajes claros de tarjeta rechazada.
+
+---
+
+## 11. Convenciones y seguridad
+- **Inyección SQL:** solo Eloquent o Query Builder con parámetros enlazados. El único SQL a mano es `CREATE DATABASE` en `InstallCommand`, con el nombre validado.
+- **XSS:** React escapa por defecto. **Prohibido** usar `dangerouslySetInnerHTML`, salvo para el visor del Buzón de pruebas, y en ese caso dentro de un `<iframe sandbox>`. Blade siempre con `{{ }}`.
+- **Contraseñas:** cast `hashed` (bcrypt). `role` no es asignable en masa.
+- **Autorización:** `ReservationPolicy` para el cliente y `EnsureAdmin` para `/api/admin/*`.
+- **Validación:** Form Requests en el servidor y zod en el cliente, con las mismas reglas.
+- **Configuración:** las reglas de negocio se leen siempre de `config('hotel.*')`, nunca como números escritos en el código.
+- **Importes:** en céntimos dentro de los cálculos (`PricingService::fromCents`).
+- **Estilo de código:** comentarios en español y nombres de código en inglés.
+
+---
+
+## 12. Riesgos y pendientes abiertos
+- **Fase 1:** verificada en Laragon (ver §8).
+- **Laragon:** el PHP 8.3 de Laragon viene sin `zip` ni `pdo_sqlite` (`dev.mjs` detecta que falta `zip`). Si alguien tiene otro MySQL o MariaDB en el 3306, la MySQL de Laragon no arranca.
+- **Git:** el repositorio está en `C:\Users\Mark` (toda la carpeta de usuario), no en el proyecto. Conviene hacer un `git init` dentro de `Web_hotel_playa`.
+- **Imágenes:** las rutas SVG de los seeders apuntan a archivos que todavía no existen (fase 3).
