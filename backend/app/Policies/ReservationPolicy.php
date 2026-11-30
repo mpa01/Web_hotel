@@ -25,6 +25,12 @@ class ReservationPolicy
         return $this->ownerOrAdmin($user, $reservation);
     }
 
+    /** Pagar: solo el propio cliente (el admin confirma a mano desde el panel si paga en recepción). */
+    public function pay(User $user, Reservation $reservation): Response
+    {
+        return (int) $reservation->user_id === (int) $user->id ? Response::allow() : Response::denyAsNotFound();
+    }
+
     private function ownerOrAdmin(User $user, Reservation $reservation): Response
     {
         return $user->isAdmin() || (int) $reservation->user_id === (int) $user->id

@@ -37,7 +37,8 @@ import EmailsAdmin from './pages/admin/EmailsAdmin.jsx';
  *   /reservar/habitaciones  2. ¿1 o varias habitaciones?
  *   /reservar/eleccion      3. tipo y habitación concreta (por cada habitación)
  *   /reservar/resumen       4. datos y resumen (hay que estar registrado)
- *   /reservar/pago/:code    5. pago (formulario de tarjeta en la fase 5)
+ *   /reservar/pago/:code    5. pago con tarjeta (pasarela simulada)
+ *   /mis-reservas/:code?pagada=1  6. confirmación
  */
 export default function App() {
   return (

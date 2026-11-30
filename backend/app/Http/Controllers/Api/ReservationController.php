@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PayReservationRequest;
 use App\Http\Requests\StoreReservationRequest;
+use App\Rules\CardNumber;
 use App\Http\Resources\ReservationResource;
 use App\Models\Reservation;
 use App\Services\CancellationPolicy;
@@ -57,6 +59,19 @@ class ReservationController extends Controller
         Gate::authorize('cancel', $reservation);
 
         return response()->json($this->cancellation->quote($reservation));
+    }
+
+    /**
+     * POST /api/reservations/{code}/pay — pago con la pasarela simulada.
+     * Si la tarjeta es rechazada responde 422 (errors.number) y se puede reintentar.
+     */
+    public function pay(PayReservationRequest $request, Reservation $reservation): ReservationResource
+    {
+        Gate::authorize('pay', $reservation);
+
+        return new ReservationResource(
+            $this->reservations->pay($reservation, CardNumber::digits($request->input('number')))
+        );
     }
 
     /** POST /api/reservations/{code}/cancel */

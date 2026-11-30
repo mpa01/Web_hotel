@@ -51,4 +51,6 @@ export const reservationsApi = {
   create: (payload) => data(api.post('/reservations', payload)),
   cancellationQuote: (code) => data(api.get(`/reservations/${encodeURIComponent(code)}/cancellation-quote`)),
   cancel: (code) => data(api.post(`/reservations/${encodeURIComponent(code)}/cancel`)),
+  /** Pago simulado: { holder, number, exp_month, exp_year, cvc } */
+  pay: (code, card) => data(api.post(`/reservations/${encodeURIComponent(code)}/pay`, card)),
 };

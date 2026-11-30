@@ -47,6 +47,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reservations/{reservation:code}', [ReservationController::class, 'show']);
     Route::get('/reservations/{reservation:code}/cancellation-quote', [ReservationController::class, 'cancellationQuote']);
     Route::post('/reservations/{reservation:code}/cancel', [ReservationController::class, 'cancel']);
+    Route::post('/reservations/{reservation:code}/pay', [ReservationController::class, 'pay'])->middleware('throttle:payments');
 
     // Panel de administración: solo usuarios con rol admin (middleware EnsureAdmin).
     Route::middleware('admin')->prefix('admin')->group(function () {

@@ -45,9 +45,18 @@
     "lead": "Wake up to the sound of the waves, have breakfast on the terrace and watch the sun set over the Mediterranean. Families are welcome too.",
     "searchTitle": "When are you coming?",
     "features": {
-      "beach": { "title": "Right on the beach", "text": "Step out of your room and onto the sand. Towels and umbrella included in the suites." },
-      "couples": { "title": "Made for couples", "text": "Quiet rooms, welcome cava and terraces to watch the sunset." },
-      "cancel": { "title": "Book with confidence", "text": "Free cancellation up to 72 hours before arrival." }
+      "beach": {
+        "title": "Right on the beach",
+        "text": "Step out of your room and onto the sand. Towels and umbrella included in the suites."
+      },
+      "couples": {
+        "title": "Made for couples",
+        "text": "Quiet rooms, welcome cava and terraces to watch the sunset."
+      },
+      "cancel": {
+        "title": "Book with confidence",
+        "text": "Free cancellation up to 72 hours before arrival."
+      }
     },
     "roomsEyebrow": "Rooms",
     "roomsTitle": "Choose your spot by the sea",
@@ -155,12 +164,24 @@
     "title": "Payment",
     "holdLeft": "to complete the payment",
     "toPay": "Amount to pay",
-    "phaseTitle": "Card payment arrives in phase 5",
-    "phaseText": "Your booking has been created and the rooms are on hold. The (simulated) card form will be added in phase 5 of the project.",
     "expiredTitle": "The time to pay has run out",
     "expiredText": "The rooms are available to other guests again. You can start a new search.",
     "viewReservation": "View booking",
-    "searchAgain": "Search again"
+    "searchAgain": "Search again",
+    "holder": "Cardholder name",
+    "number": "Card number",
+    "expiry": "Expiry date",
+    "expiryHint": "Month and year, as shown on the card.",
+    "expiryPlaceholder": "MM/YY",
+    "cvcHint3": "The 3 digits on the back.",
+    "cvcHint4": "The 4 digits on the front (American Express).",
+    "pay": "Pay {{amount}}",
+    "paying": "Processing payment…",
+    "secureNote": "Simulated payment: no real money is taken. We only store the card brand and last 4 digits.",
+    "testTitle": "Test cards",
+    "testOk": "payment approved",
+    "testDeclined": "payment declined by the bank",
+    "testOther": "Any other valid card is approved too. Use a future expiry date and any CVC."
   },
   "reservations": {
     "title": "My bookings",
@@ -188,7 +209,9 @@
     "cancelFree": "You are within the free cancellation period: we will refund {{amount}} (100%).",
     "cancelLate": "Your arrival is less than 72 hours away: a penalty of {{penalty}} (25%) applies and we will refund {{refund}}.",
     "cancelConfirm": "Yes, cancel",
-    "keep": "No, keep the booking"
+    "keep": "No, keep the booking",
+    "paidTitle": "Booking confirmed!",
+    "paidText": "We have received your payment and sent the confirmation to {{email}}."
   },
   "status": {
     "pending_payment": "Awaiting payment",
@@ -269,6 +292,11 @@
     "checkInPast": "Check-in cannot be before today.",
     "checkInTooFar": "You can book up to one year ahead.",
     "checkOutAfter": "Check-out must be after check-in.",
-    "maxNights": "A stay cannot be longer than 30 nights."
+    "maxNights": "A stay cannot be longer than 30 nights.",
+    "cardNumber": "The card number is not valid.",
+    "cardExpiry": "Enter the expiry date as MM/YY.",
+    "cardExpired": "The card has expired.",
+    "cvc3": "The CVC is 3 digits.",
+    "cvc4": "The CVC is 4 digits."
   }
 }

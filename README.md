@@ -53,6 +53,18 @@ Necesitas tres cosas instaladas en el ordenador:
 
 6. **Para pararlo:** pulsa `Ctrl+C` en la terminal.
 
+### Tarjetas de prueba (pago simulado)
+
+No se cobra nada real. Usa cualquier titular, una caducidad futura (p. ej. `12/30`) y cualquier CVC de 3 dígitos.
+
+| Tarjeta | Resultado |
+|---|---|
+| `4242 4242 4242 4242` | Pago aprobado |
+| `4000 0000 0000 0002` | Pago rechazado por el banco (se puede reintentar con otra) |
+| Cualquier otro número válido | Pago aprobado |
+
+Los emails de confirmación y de cancelación no se envían: se ven en el panel, en **Buzón de pruebas**.
+
 ### Usuarios de prueba
 
 | Rol | Email | Contraseña |
@@ -92,7 +104,7 @@ Necesitas tres cosas instaladas en el ordenador:
 | 2 | Backend: API de autenticación, disponibilidad, reservas y cancelaciones | ✅ Hecha |
 | 3 | Frontend React: web pública, reserva y «Mis reservas» (ES/EN/DE) | ✅ Hecha (el pago con tarjeta llega en la fase 5) |
 | 4 | Panel de administración | ✅ Hecha |
-| 5 | Pago simulado y emails | ⏳ |
+| 5 | Pago simulado y emails | ✅ Hecha |
 
 ---
 
@@ -113,6 +125,7 @@ El login usa **Sanctum en modo SPA**: antes de iniciar sesión, la web pide `GET
 | `GET /reservations/{código}` | Detalle de una reserva (solo su dueño o un admin) | sí |
 | `GET /reservations/{código}/cancellation-quote` | Cuánto se devolvería si se cancela ahora | sí |
 | `POST /reservations/{código}/cancel` | Cancelar (100 % o 75 % de reembolso según el plazo) | sí |
+| `POST /reservations/{código}/pay` | Pagar con la pasarela simulada; al aprobarse, la reserva queda confirmada | sí |
 
 ---
 

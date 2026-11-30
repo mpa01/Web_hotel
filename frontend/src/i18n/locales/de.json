@@ -45,9 +45,18 @@
     "lead": "Wach mit dem Rauschen der Wellen auf, frühstücke auf der Terrasse und sieh zu, wie die Sonne im Mittelmeer versinkt. Auch Familien sind willkommen.",
     "searchTitle": "Wann kommst du?",
     "features": {
-      "beach": { "title": "Direkt am Strand", "text": "Aus dem Zimmer und schon im Sand. Handtücher und Sonnenschirm in den Suiten inklusive." },
-      "couples": { "title": "Für Paare gemacht", "text": "Ruhige Zimmer, Willkommens-Cava und Terrassen für den Sonnenuntergang." },
-      "cancel": { "title": "Sorgenfrei buchen", "text": "Kostenlose Stornierung bis 72 Stunden vor der Anreise." }
+      "beach": {
+        "title": "Direkt am Strand",
+        "text": "Aus dem Zimmer und schon im Sand. Handtücher und Sonnenschirm in den Suiten inklusive."
+      },
+      "couples": {
+        "title": "Für Paare gemacht",
+        "text": "Ruhige Zimmer, Willkommens-Cava und Terrassen für den Sonnenuntergang."
+      },
+      "cancel": {
+        "title": "Sorgenfrei buchen",
+        "text": "Kostenlose Stornierung bis 72 Stunden vor der Anreise."
+      }
     },
     "roomsEyebrow": "Zimmer",
     "roomsTitle": "Dein Platz am Meer",
@@ -155,12 +164,24 @@
     "title": "Zahlung",
     "holdLeft": "zum Abschließen der Zahlung",
     "toPay": "Zu zahlender Betrag",
-    "phaseTitle": "Die Kartenzahlung kommt in Phase 5",
-    "phaseText": "Deine Buchung ist angelegt und die Zimmer sind reserviert. Das (simulierte) Kartenformular wird in Phase 5 des Projekts ergänzt.",
     "expiredTitle": "Die Zeit zum Bezahlen ist abgelaufen",
     "expiredText": "Die Zimmer sind wieder für andere Gäste verfügbar. Du kannst eine neue Suche starten.",
     "viewReservation": "Buchung ansehen",
-    "searchAgain": "Erneut suchen"
+    "searchAgain": "Erneut suchen",
+    "holder": "Karteninhaber",
+    "number": "Kartennummer",
+    "expiry": "Ablaufdatum",
+    "expiryHint": "Monat und Jahr, wie auf der Karte.",
+    "expiryPlaceholder": "MM/JJ",
+    "cvcHint3": "Die 3 Ziffern auf der Rückseite.",
+    "cvcHint4": "Die 4 Ziffern auf der Vorderseite (American Express).",
+    "pay": "{{amount}} bezahlen",
+    "paying": "Zahlung wird verarbeitet…",
+    "secureNote": "Simulierte Zahlung: Es wird kein echtes Geld abgebucht. Wir speichern nur die Kartenmarke und die letzten 4 Ziffern.",
+    "testTitle": "Testkarten",
+    "testOk": "Zahlung genehmigt",
+    "testDeclined": "Zahlung von der Bank abgelehnt",
+    "testOther": "Jede andere gültige Karte wird ebenfalls genehmigt. Verwende ein zukünftiges Ablaufdatum und eine beliebige Prüfnummer."
   },
   "reservations": {
     "title": "Meine Buchungen",
@@ -188,7 +209,9 @@
     "cancelFree": "Du bist innerhalb der kostenlosen Stornofrist: Wir erstatten {{amount}} (100 %).",
     "cancelLate": "Bis zur Anreise sind es weniger als 72 Stunden: Es fällt eine Gebühr von {{penalty}} (25 %) an und wir erstatten {{refund}}.",
     "cancelConfirm": "Ja, stornieren",
-    "keep": "Nein, Buchung behalten"
+    "keep": "Nein, Buchung behalten",
+    "paidTitle": "Buchung bestätigt!",
+    "paidText": "Wir haben deine Zahlung erhalten und die Bestätigung an {{email}} geschickt."
   },
   "status": {
     "pending_payment": "Zahlung ausstehend",
@@ -269,6 +292,11 @@
     "checkInPast": "Die Anreise darf nicht vor heute liegen.",
     "checkInTooFar": "Buchungen sind höchstens ein Jahr im Voraus möglich.",
     "checkOutAfter": "Die Abreise muss nach der Anreise liegen.",
-    "maxNights": "Ein Aufenthalt darf höchstens 30 Nächte dauern."
+    "maxNights": "Ein Aufenthalt darf höchstens 30 Nächte dauern.",
+    "cardNumber": "Die Kartennummer ist ungültig.",
+    "cardExpiry": "Gib das Ablaufdatum als MM/JJ ein.",
+    "cardExpired": "Die Karte ist abgelaufen.",
+    "cvc3": "Die Prüfnummer hat 3 Ziffern.",
+    "cvc4": "Die Prüfnummer hat 4 Ziffern."
   }
 }

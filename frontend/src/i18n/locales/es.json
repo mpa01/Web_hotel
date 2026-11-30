@@ -45,9 +45,18 @@
     "lead": "Despierta con el sonido de las olas, desayuna en la terraza y deja que el sol se ponga sobre el Mediterráneo. También hay sitio para la familia.",
     "searchTitle": "¿Cuándo vienes?",
     "features": {
-      "beach": { "title": "A pie de playa", "text": "Sal de la habitación y estás en la arena. Toallas y sombrilla incluidas en las suites." },
-      "couples": { "title": "Pensado para parejas", "text": "Habitaciones tranquilas, cava de bienvenida y terrazas para ver el atardecer." },
-      "cancel": { "title": "Reserva sin miedo", "text": "Cancela gratis hasta 72 horas antes de llegar." }
+      "beach": {
+        "title": "A pie de playa",
+        "text": "Sal de la habitación y estás en la arena. Toallas y sombrilla incluidas en las suites."
+      },
+      "couples": {
+        "title": "Pensado para parejas",
+        "text": "Habitaciones tranquilas, cava de bienvenida y terrazas para ver el atardecer."
+      },
+      "cancel": {
+        "title": "Reserva sin miedo",
+        "text": "Cancela gratis hasta 72 horas antes de llegar."
+      }
     },
     "roomsEyebrow": "Habitaciones",
     "roomsTitle": "Elige tu rincón junto al mar",
@@ -155,12 +164,24 @@
     "title": "Pago",
     "holdLeft": "para completar el pago",
     "toPay": "Importe a pagar",
-    "phaseTitle": "El pago con tarjeta llega en la fase 5",
-    "phaseText": "Tu reserva ya está creada y las habitaciones están guardadas. El formulario de tarjeta (simulado) se añadirá en la fase 5 del proyecto.",
     "expiredTitle": "El tiempo para pagar ha terminado",
     "expiredText": "Las habitaciones vuelven a estar disponibles para otros clientes. Puedes hacer una nueva búsqueda.",
     "viewReservation": "Ver la reserva",
-    "searchAgain": "Buscar de nuevo"
+    "searchAgain": "Buscar de nuevo",
+    "holder": "Titular de la tarjeta",
+    "number": "Número de tarjeta",
+    "expiry": "Caducidad",
+    "expiryHint": "Mes y año, como aparece en la tarjeta.",
+    "expiryPlaceholder": "MM/AA",
+    "cvcHint3": "Los 3 dígitos del dorso.",
+    "cvcHint4": "Los 4 dígitos del anverso (American Express).",
+    "pay": "Pagar {{amount}}",
+    "paying": "Procesando el pago…",
+    "secureNote": "Pago simulado: no se cobra nada real. Solo guardamos la marca y los 4 últimos dígitos.",
+    "testTitle": "Tarjetas de prueba",
+    "testOk": "pago aprobado",
+    "testDeclined": "pago rechazado por el banco",
+    "testOther": "Cualquier otra tarjeta válida también se aprueba. Usa una caducidad futura y cualquier CVC."
   },
   "reservations": {
     "title": "Mis reservas",
@@ -188,7 +209,9 @@
     "cancelFree": "Estás dentro del plazo de cancelación gratuita: te devolveremos {{amount}} (el 100 %).",
     "cancelLate": "Faltan menos de 72 horas para la llegada: se cobra una penalización de {{penalty}} (25 %) y te devolveremos {{refund}}.",
     "cancelConfirm": "Sí, cancelar",
-    "keep": "No, mantener la reserva"
+    "keep": "No, mantener la reserva",
+    "paidTitle": "¡Reserva confirmada!",
+    "paidText": "Hemos recibido el pago. Te hemos enviado la confirmación a {{email}}."
   },
   "status": {
     "pending_payment": "Pendiente de pago",
@@ -269,6 +292,11 @@
     "checkInPast": "La llegada no puede ser anterior a hoy.",
     "checkInTooFar": "Solo se puede reservar con un año de antelación como máximo.",
     "checkOutAfter": "La salida tiene que ser posterior a la llegada.",
-    "maxNights": "La estancia no puede superar las 30 noches."
+    "maxNights": "La estancia no puede superar las 30 noches.",
+    "cardNumber": "El número de tarjeta no es válido.",
+    "cardExpiry": "Escribe la caducidad como MM/AA.",
+    "cardExpired": "La tarjeta está caducada.",
+    "cvc3": "El CVC son 3 dígitos.",
+    "cvc4": "El CVC son 4 dígitos."
   }
 }

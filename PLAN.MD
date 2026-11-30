@@ -1,7 +1,7 @@
 # PLAN.MD — AI Hotels · Informe de traspaso
 
 > Documento para continuar el desarrollo con Claude Code. Recoge **lo que ha pedido el usuario**, **las decisiones tomadas con él**, **lo que ya está hecho** y **lo que falta**, fase por fase.
-> Fecha del informe: 30/11/2026 · Estado: **fases 1 a 4 de 5 hechas; siguiente: fase 5 (pagos y emails), pendiente de que el usuario confirme la fase 4**.
+> Fecha del informe: 30/11/2026 · Estado: **las 5 fases están hechas; pendiente de que el usuario confirme la fase 5**.
 
 ---
 
@@ -26,7 +26,7 @@ Proyecto en: `C:\Users\Mark\DAW26-27\Desarrollo_IA\Web_hotel_playa` (Windows).
    2. Backend ✅
    3. Frontend ✅
    4. Panel de administración ✅
-   5. Pagos y emails ⏳
+   5. Pagos y emails ✅
 4. **Al terminar cada fase:** explicar qué se ha hecho y **cómo probarlo**, y esperar confirmación antes de pasar a la siguiente.
 5. **Código comentado y bien organizado.** Los comentarios van en español.
 6. Responder al usuario **en español**.
@@ -86,6 +86,7 @@ Proyecto en: `C:\Users\Mark\DAW26-27\Desarrollo_IA\Web_hotel_playa` (Windows).
 | 3c | Varias habitaciones | **El cliente indica cuántos huéspedes van en cada habitación** (mínimo 1 y máximo la capacidad del tipo). Con 1 habitación, la búsqueda solo muestra los tipos donde caben todos; con varias, todos los tipos con hueco. |
 | 4a | Panel | **Solo en español.** Al cancelar, el admin elige el reembolso (política o 100 %). Los bloqueos con reservas avisan y dejan confirmar. Hay una portada con el resumen del día. |
 | 4b | Check-in y no presentado | Solo a partir del día de llegada (hora de Madrid). |
+| 5a | Pago simulado | Cualquier tarjeta válida se aprueba salvo la 4000 0000 0000 0002. Se reintenta sin límite mientras dure la retención. Solo hay emails de confirmación y de cancelación. |
 | 3d | Límites de estancia | **Máximo 30 noches** y llegada **como mucho a 365 días vista** (`config/hotel.php`: `max_nights` y `max_days_ahead`). |
 | 4 | Reparto de habitaciones | Enfocado a parejas sin dejar fuera a las familias (ver §5). |
 | 5 | Elección de habitación | El cliente **elige un tipo** y después el sistema le **muestra las habitaciones disponibles de ese tipo** para elegir una concreta. |
@@ -178,12 +179,14 @@ Web_hotel_playa/
 │   │   ├── Models/ (+ Concerns/HasTranslations) ✅
 │   │   ├── Policies/              ReservationPolicy ✅
 │   │   ├── Services/              PricingService, AvailabilityService, ReservationService,
-│   │   │                          CancellationPolicy ✅ · FakePaymentGateway ⏳
-│   │   └── Mail/                  ReservationConfirmed, ReservationCancelled ⏳
+│   │   │                          CancellationPolicy, ReservationMailer, Payments/FakePaymentGateway ✅
+│   │   ├── Rules/                 CardNumber (Luhn) ✅
+│   │   ├── Support/               Money (formato de importes por idioma) ✅
+│   │   └── Mail/                  ReservationMail (base), ReservationConfirmed, ReservationCancelled ✅
 │   ├── config/hotel.php           reglas de negocio ✅
 │   ├── database/migrations, seeders ✅
 │   ├── lang/es, en, de ✅ (messages, validation, auth, passwords) + es.json/de.json (textos de emails)
-│   ├── resources/views/           status.blade.php ✅ · emails/ ⏳
+│   ├── resources/views/           status.blade.php · emails/ (layout, partials/stay, confirmed, cancelled) ✅
 │   ├── routes/api.php, web.php ✅ (17 rutas de la API; grupo /api/admin vacío para la fase 4)
 │   ├── phpunit.xml, tests/TestCase.php ✅
 │   └── tests/Feature/             Auth, Availability, Reservation, Cancellation (31 tests) ✅
@@ -415,14 +418,36 @@ Hecha: ver §8.
   - en los emails, añadir la cabecera `X-Reservation-Id` (`StoreEmailCopy::RESERVATION_HEADER`) para enlazarlos con la reserva en el buzón;
   - `cancelByAdmin()` y `cancel()` deberían enviar el email de cancelación.
 
-### Fase 5 · Pagos y emails
-- `FakePaymentGateway`:
-  - valida Luhn, fecha de caducidad y CVC;
-  - la tarjeta `4242…` aprueba y la `4000 0000 0000 0002` rechaza;
-  - guarda solo la marca y los 4 últimos dígitos; los reembolsos son movimientos `refund`.
-- `POST /api/reservations/{code}/pay`: si la reserva sigue `pending_payment` y no ha caducado, se cobra y pasa a `confirmed`.
-- **Emails** (Blade, en el idioma de la reserva): confirmación de reserva y confirmación de cancelación con los importes. Un listener de `MessageSent` guarda una copia en `email_logs` para el Buzón de pruebas.
-- Página de pago en el frontend: formulario de tarjeta con validación y mensajes claros de tarjeta rechazada.
+### Fase 5 · Pagos y emails ✅ (30/11/2026; **pendiente de que el usuario la confirme**)
+**Decisiones del usuario:** cualquier tarjeta válida (Luhn) se aprueba, salvo la **4000 0000 0000 0002**, que se rechaza. Solo hay **emails de confirmación y de cancelación**. Tras un rechazo se puede **reintentar sin límite mientras dure la retención** de 15 min.
+
+- **Pasarela (`App\Services\Payments\FakePaymentGateway`):**
+  - `charge()` y `refund()`; el reembolso va a la tarjeta del último cobro correcto;
+  - la marca se detecta por el prefijo (Visa, Mastercard, American Express);
+  - solo se guardan la marca y los 4 últimos dígitos, nunca el número completo ni el CVC.
+- **Validación (`App\Rules\CardNumber` y `PayReservationRequest`):** Luhn, 13 a 19 dígitos, caducidad de fin de mes no pasada, y CVC de 3 dígitos (4 en American Express). Los textos están en `lang/*/payment.php`.
+- **`POST /api/reservations/{code}/pay`:**
+  - con `throttle:payments` (10 por minuto) y `ReservationPolicy::pay`: solo el dueño; al admin y a otros clientes se les responde 404;
+  - `ReservationService::pay()` bloquea la reserva (`lockForUpdate`, así no hay dos cobros) y exige que esté pendiente y sin caducar;
+  - un rechazo queda guardado como `failed` / `card_declined` y responde 422 en `errors.number`;
+  - si se aprueba, la reserva pasa a `confirmed` y se envía el email.
+- **Emails:**
+  - `App\Mail\ReservationMail` (base: datos comunes y cabecera `X-Reservation-Id`), `ReservationConfirmed` y `ReservationCancelled` (dice si canceló el hotel o el cliente);
+  - `ReservationMailer` envía con `Mail::to()->locale($reservation->locale)`; si el envío falla, se registra con `report()` y la reserva no se deshace;
+  - plantillas Blade en `resources/views/emails/` (layout, partials/stay, confirmed, cancelled), con estilos en línea, tablas y todo escapado con `{{ }}`;
+  - textos en `lang/*/emails.php`; fechas con el formato largo de cada idioma (`isoFormat('dddd, LL')`) e importes con `App\Support\Money`;
+  - la cancelación solo manda email si la reserva estaba pagada (`confirmed_at`).
+- **Frontend:**
+  - `PaymentStep.jsx`: formulario con titular, número (agrupado de 4 en 4 o 4-6-5 en Amex, con la marca dentro del campo), caducidad MM/AA y CVC; autocompletado `cc-*`; validación con zod en `utils/validation/card.js` (las mismas reglas); cuenta atrás; lista de tarjetas de prueba; los errores del servidor van a su campo;
+  - al pagar se va a `/mis-reservas/{code}?pagada=1`, que muestra «¡Reserva confirmada!» (paso 6).
+- **Tests:** `PaymentTest`, con 9 tests: Luhn, pago correcto con email (sin el número completo guardado), rechazo y reintento, validación (incluido Amex), caducada o pagada dos veces, solo el dueño, reembolso a la misma tarjeta con email en alemán, cancelación por el hotel y pendiente cancelada sin email. **En total: 53 tests y 356 comprobaciones.**
+- **Verificado en el navegador:**
+  - validación en el cliente (Luhn, caducada, CVC);
+  - 4000…0002 rechazada con el error en el campo, y 4242 aprobada → confirmación;
+  - cancelación con reembolso completo;
+  - en la base de datos: rechazo, cobro y reembolso a la misma tarjeta, sin número completo;
+  - los dos emails en el Buzón, enlazados con la reserva.
+- **Corregido durante la verificación:** la marca de la tarjeta salía debajo del campo y desplazaba el formulario al escribir; ahora va dentro del campo.
 
 ---
 

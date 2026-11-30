@@ -3,16 +3,14 @@
 namespace App\Services;
 
 use App\Enums\PaymentStatus;
-use App\Enums\PaymentType;
 use App\Enums\ReservationStatus;
-use App\Models\Payment;
 use App\Models\Reservation;
 use App\Models\Room;
 use App\Models\User;
+use App\Services\Payments\FakePaymentGateway;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -30,6 +28,8 @@ class ReservationService
         private readonly AvailabilityService $availability,
         private readonly PricingService $pricing,
         private readonly CancellationPolicy $cancellation,
+        private readonly FakePaymentGateway $gateway,
+        private readonly ReservationMailer $mailer,
     ) {}
 
     /**
@@ -108,7 +108,10 @@ class ReservationService
      */
     public function cancel(Reservation $reservation): Reservation
     {
-        return $this->doCancel($reservation, byAdmin: false, fullRefund: false);
+        $cancelled = $this->doCancel($reservation, byAdmin: false, fullRefund: false);
+        $this->notifyCancelled($cancelled, byHotel: false);
+
+        return $cancelled;
     }
 
     /**
@@ -118,7 +121,68 @@ class ReservationService
      */
     public function cancelByAdmin(Reservation $reservation, bool $fullRefund): Reservation
     {
-        return $this->doCancel($reservation, byAdmin: true, fullRefund: $fullRefund);
+        $cancelled = $this->doCancel($reservation, byAdmin: true, fullRefund: $fullRefund);
+        $this->notifyCancelled($cancelled, byHotel: true);
+
+        return $cancelled;
+    }
+
+    /**
+     * Paga una reserva pendiente con la pasarela simulada y la confirma.
+     *
+     * - Solo se paga una reserva «pendiente de pago» cuya retención de 15 min no ha caducado.
+     * - Si el banco rechaza la tarjeta, el intento queda registrado (movimiento «failed»)
+     *   y el cliente puede reintentarlo mientras dure la retención.
+     * - Si se aprueba, la reserva pasa a «confirmada» y se envía el email de confirmación.
+     *
+     * @param  string  $cardNumber  solo dígitos; se usa aquí y no se guarda (solo los 4 últimos)
+     *
+     * @throws ValidationException si no se puede pagar o la tarjeta es rechazada.
+     */
+    public function pay(Reservation $reservation, string $cardNumber): Reservation
+    {
+        $result = DB::transaction(function () use ($reservation, $cardNumber) {
+            // Bloquea la reserva: dos clics en «Pagar» no generan dos cobros.
+            $reservation = Reservation::query()->lockForUpdate()->findOrFail($reservation->id);
+
+            if ($reservation->status !== ReservationStatus::PendingPayment) {
+                throw ValidationException::withMessages(['reservation' => __('payment.not_pending')]);
+            }
+            if ($reservation->expires_at === null || $reservation->expires_at->isPast()) {
+                throw ValidationException::withMessages(['reservation' => __('payment.hold_expired')]);
+            }
+
+            $payment = $this->gateway->charge($reservation, $cardNumber);
+
+            if ($payment->status === PaymentStatus::Succeeded) {
+                $reservation->update([
+                    'status' => ReservationStatus::Confirmed,
+                    'confirmed_at' => now(),
+                    'expires_at' => null,
+                ]);
+            }
+
+            return [$reservation, $payment];
+        });
+
+        [$reservation, $payment] = $result;
+
+        // El intento rechazado ya está guardado (fuera de la transacción no se deshace).
+        if ($payment->status === PaymentStatus::Failed) {
+            throw ValidationException::withMessages(['number' => __('payment.declined')]);
+        }
+
+        $this->mailer->confirmed($reservation);
+
+        return $reservation->load('rooms.room', 'rooms.roomType.translations', 'payments');
+    }
+
+    /** Email de cancelación, solo si la reserva estaba pagada (las pendientes no lo necesitan). */
+    private function notifyCancelled(Reservation $reservation, bool $byHotel): void
+    {
+        if ($reservation->confirmed_at !== null) {
+            $this->mailer->cancelled($reservation, $byHotel);
+        }
     }
 
     /**
@@ -188,7 +252,7 @@ class ReservationService
             }
 
             if ((float) $quote['refund'] > 0) {
-                $this->recordRefund($reservation, $quote['refund']);
+                $this->gateway->refund($reservation, $quote['refund']); // a la misma tarjeta del cobro
             }
 
             $reservation->update([
@@ -233,25 +297,4 @@ class ReservationService
         }
     }
 
-    /**
-     * Movimiento de reembolso simulado (en la fase 5 lo hará la pasarela de pago).
-     * Se devuelve a la misma tarjeta del cobro original.
-     */
-    private function recordRefund(Reservation $reservation, string $amount): Payment
-    {
-        $charge = $reservation->payments()
-            ->where('type', PaymentType::Charge->value)
-            ->where('status', PaymentStatus::Succeeded->value)
-            ->latest('id')
-            ->first();
-
-        return $reservation->payments()->create([
-            'type' => PaymentType::Refund,
-            'status' => PaymentStatus::Succeeded,
-            'amount' => $amount,
-            'card_brand' => $charge?->card_brand,
-            'card_last4' => $charge?->card_last4,
-            'reference' => 'SIM-'.Str::upper(Str::random(16)),
-        ]);
-    }
 }

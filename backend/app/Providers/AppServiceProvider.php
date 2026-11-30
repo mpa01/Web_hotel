@@ -41,6 +41,9 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(config('hotel.login_attempts_per_minute'))->by($key);
         });
 
+        // Intentos de pago por usuario y minuto (frena a quien prueba números de tarjeta a ciegas).
+        RateLimiter::for('payments', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $request->ip()));
+
         // Límite para las peticiones de recuperación de contraseña (evita spam de emails).
         RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinute(3)->by($request->ip()));
 

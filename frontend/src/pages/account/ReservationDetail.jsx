@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Clock, ShieldCheck } from 'lucide-react';
 import { NightlyBreakdown } from '../../components/booking.jsx';
@@ -17,6 +18,9 @@ import NotFound from '../NotFound.jsx';
 export default function ReservationDetail() {
   const { code } = useParams();
   const { t, i18n } = useTranslation();
+  const { user } = useAuth();
+  const [params] = useSearchParams();
+  const justPaid = params.get('pagada') === '1';
   const [reservation, setReservation] = useState(null);
   const [error, setError] = useState(null);
   const [notFound, setNotFound] = useState(false);
@@ -77,6 +81,13 @@ export default function ReservationDetail() {
           <h1 className="code code--big">{r.code}</h1>
           <StatusBadge status={r.status} expired={r.is_expired} />
         </div>
+
+        {/* Confirmación después de pagar (PaymentStep lleva aquí con ?pagada=1) */}
+        {justPaid && r.status === 'confirmed' && (
+          <Alert type="success" title={t('reservations.paidTitle')}>
+            <p>{t('reservations.paidText', { email: user?.email })}</p>
+          </Alert>
+        )}
 
         {cancelled && (
           <Alert type="success" title={t('reservations.cancelledOk')}>
