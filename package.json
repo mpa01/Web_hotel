@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "db:reset": "node scripts/dev.mjs --fresh"
+    "db:reset": "node scripts/dev.mjs --fresh",
+    "test": "node scripts/dev.mjs --test"
   },
   "engines": {
     "node": ">=20"

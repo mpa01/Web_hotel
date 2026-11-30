@@ -67,6 +67,7 @@ Necesitas tres cosas instaladas en el ordenador:
 |---|---|
 | `npm run dev` | Prepara todo lo que falte y arranca el proyecto |
 | `npm run db:reset` | Borra la base de datos, la vuelve a crear con los datos de prueba y arranca |
+| `npm test` | Ejecuta los tests del backend (usa SQLite en memoria: no toca tu base de datos) |
 
 ### Si algo falla
 
@@ -88,10 +89,30 @@ Necesitas tres cosas instaladas en el ordenador:
 | Fase | Contenido | Estado |
 |---|---|---|
 | 1 | Base de datos: migraciones, modelos y datos de prueba | ✅ Hecha |
-| 2 | Backend: API de autenticación, disponibilidad, reservas y cancelaciones | ⏳ |
+| 2 | Backend: API de autenticación, disponibilidad, reservas y cancelaciones | ✅ Hecha |
 | 3 | Frontend React: web pública, reserva y «Mis reservas» (ES/EN/DE) | ⏳ |
 | 4 | Panel de administración | ⏳ |
 | 5 | Pago simulado y emails | ⏳ |
+
+---
+
+## 🔌 API (fase 2)
+
+Todas las rutas empiezan por `/api`. Las respuestas salen en el idioma de la cabecera `Accept-Language` (o `?lang=es|en|de`).
+El login usa **Sanctum en modo SPA**: antes de iniciar sesión, la web pide `GET /sanctum/csrf-cookie` y después envía la cookie de sesión y la cabecera `X-XSRF-TOKEN`.
+
+| Método y ruta | Qué hace | Sesión |
+|---|---|---|
+| `POST /register` · `POST /login` · `POST /logout` | Registro, inicio y cierre de sesión (máx. 5 intentos de login por minuto) | — / — / sí |
+| `GET /me` · `PATCH /me` | Usuario conectado; cambiar nombre, teléfono o idioma | sí |
+| `POST /forgot-password` · `POST /reset-password` | Recuperar la contraseña (el email aparece en el Buzón de pruebas) | — |
+| `GET /room-types` · `GET /room-types/{slug}` | Catálogo de tipos de habitación, con «desde X €» | — |
+| `GET /availability?check_in&check_out&guests&rooms` | Tipos con hueco y precio total de la estancia | — |
+| `GET /availability/{slug}/rooms?check_in&check_out` | Habitaciones concretas libres de un tipo | — |
+| `GET /reservations` · `POST /reservations` | Mis reservas · crear una (queda pendiente de pago 15 min) | sí |
+| `GET /reservations/{código}` | Detalle de una reserva (solo su dueño o un admin) | sí |
+| `GET /reservations/{código}/cancellation-quote` | Cuánto se devolvería si se cancela ahora | sí |
+| `POST /reservations/{código}/cancel` | Cancelar (100 % o 75 % de reembolso según el plazo) | sí |
 
 ---
 
@@ -132,7 +153,11 @@ Todos estos valores están en `backend/config/hotel.php`.
 │   │   ├── Console/Commands/  app:install (crea la BD, migra y siembra)
 │   │   ├── Enums/             estados de reserva, roles y tipos de pago
 │   │   ├── Models/            modelos Eloquent y sus relaciones
-│   │   └── Services/          lógica de negocio (precios, disponibilidad…)
+│   │   ├── Http/              controladores de la API, validación, middleware y formato JSON
+│   │   ├── Policies/          quién puede ver o cancelar cada reserva
+│   │   └── Services/          lógica de negocio (precios, disponibilidad, reservas, cancelación)
+│   ├── lang/es, en, de        mensajes de la API y de los emails
+│   ├── tests/Feature/         tests de las reglas críticas
 │   ├── config/hotel.php       reglas de negocio
 │   └── database/
 │       ├── migrations/        estructura de las tablas

@@ -33,4 +33,19 @@ return [
 
     // Límite de habitaciones en una misma reserva.
     'max_rooms_per_reservation' => 5,
+
+    // Duración máxima de una estancia (noches).
+    'max_nights' => 30,
+
+    // Con cuántos días de antelación como máximo se puede reservar.
+    'max_days_ahead' => 365,
+
+    // Intentos de inicio de sesión por minuto (por email + IP) antes de bloquear.
+    'login_attempts_per_minute' => 5,
+
+    // Longitud máxima de las peticiones especiales del cliente.
+    'special_requests_max' => 1000,
+
+    // Dirección de la web React (para los enlaces de los emails).
+    'frontend_url' => rtrim(env('FRONTEND_URL', 'http://localhost:5173'), '/'),
 ];

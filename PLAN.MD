@@ -1,7 +1,7 @@
 # PLAN.MD — AI Hotels · Informe de traspaso
 
 > Documento para continuar el desarrollo con Claude Code. Recoge **lo que ha pedido el usuario**, **las decisiones tomadas con él**, **lo que ya está hecho** y **lo que falta**, fase por fase.
-> Fecha del informe: 30/11/2026 · Estado: **fase 1 de 5 verificada en Laragon; siguiente: fase 2**.
+> Fecha del informe: 30/11/2026 · Estado: **fases 1 y 2 de 5 hechas; siguiente: fase 3 (frontend), pendiente de que el usuario confirme la fase 2**.
 
 ---
 
@@ -23,7 +23,7 @@ Proyecto en: `C:\Users\Mark\DAW26-27\Desarrollo_IA\Web_hotel_playa` (Windows).
 2. **Proponer modelo de datos y estructura de carpetas y esperar aprobación.** Hecho y **aprobado** (ver §6 y §7).
 3. **Desarrollar por fases**, en este orden:
    1. Base de datos ✅
-   2. Backend ⏳
+   2. Backend ✅
    3. Frontend ⏳
    4. Panel de administración ⏳
    5. Pagos y emails ⏳
@@ -81,7 +81,10 @@ Proyecto en: `C:\Users\Mark\DAW26-27\Desarrollo_IA\Web_hotel_playa` (Windows).
 | 1 | Arquitectura | **Dos proyectos separados**: `frontend/` (React + Vite) y `backend/` (Laravel como API REST). Login con **Sanctum en modo SPA**: cookies de sesión y CSRF, no tokens en localStorage. |
 | 2 | Arranque | **Un solo comando:** `npm run dev` desde la raíz, en la terminal de VS Code. La web se ve en el navegador integrado (*Simple Browser*). **No usar Docker.** |
 | 2b | Requisitos del equipo | Hace falta Node 20+ y **Laragon** (PHP 8.2+ y MySQL). **Solo Laragon, sin XAMPP como alternativa** (decidido el 30/11/2026). `dev.mjs` usa el PHP activo de Laragon (`usr/laragon.ini`) y la MySQL de Laragon; el proyecto **no** se mueve a `C:\laragon\www` ni usa virtual hosts: el backend sigue con `php artisan serve`. Composer va incluido en `tools/composer.phar`. Equipo del usuario: Node 26.11, Laragon con PHP 8.3.13 (también 8.1.10, que no vale) y MySQL 8.0.30. |
-| 3 | Tests | Tests de backend para las reglas críticas: solapes, precios por temporada y penalización por cancelación. |
+| 3 | Tests | Tests de backend para las reglas críticas: solapes, precios por temporada y penalización por cancelación. Se ejecutan con `npm test` (SQLite en memoria). |
+| 3b | Recuperar contraseña | **Sí** (decidido el 30/11/2026). El email con el enlace va al Buzón de pruebas y apunta a la web React: `/reset-password?token=…&email=…`. |
+| 3c | Varias habitaciones | **El cliente indica cuántos huéspedes van en cada habitación** (mínimo 1 y máximo la capacidad del tipo). Con 1 habitación, la búsqueda solo muestra los tipos donde caben todos; con varias, todos los tipos con hueco. |
+| 3d | Límites de estancia | **Máximo 30 noches** y llegada **como mucho a 365 días vista** (`config/hotel.php`: `max_nights` y `max_days_ahead`). |
 | 4 | Reparto de habitaciones | Enfocado a parejas sin dejar fuera a las familias (ver §5). |
 | 5 | Elección de habitación | El cliente **elige un tipo** y después el sistema le **muestra las habitaciones disponibles de ese tipo** para elegir una concreta. |
 | 6 | Precios | Precio por noche y por tipo, **sin suplemento por persona**. Las temporadas son rangos de fechas con precio propio; las noches sin temporada usan el precio base. Euros con IVA incluido. |
@@ -157,29 +160,31 @@ users ──< reservations ──< reservation_rooms >── rooms >── room_
 Web_hotel_playa/
 ├── PLAN.MD               este documento
 ├── README.md             incluye «Cómo arrancar el proyecto» (pedido por el usuario)
-├── package.json          scripts: dev, db:reset
+├── package.json          scripts: dev, db:reset, test
 ├── scripts/dev.mjs       orquestador de npm run dev (sin dependencias)
 ├── tools/composer.phar   Composer incluido
 ├── backend/              Laravel 12 (API)
 │   ├── app/
 │   │   ├── Console/Commands/      InstallCommand (app:install) ✅
 │   │   ├── Enums/                 UserRole, ReservationStatus, PaymentType, PaymentStatus ✅
-│   │   ├── Http/Controllers/Api/  cliente: auth, tipos, disponibilidad, reservas, pago ⏳
+│   │   ├── Http/Controllers/Api/  Auth, PasswordReset, RoomType, Availability, Reservation ✅ · pago ⏳
 │   │   ├── Http/Controllers/Api/Admin/  CRUDs, temporadas, bloqueos, calendario, buzón ⏳
-│   │   ├── Http/Requests/         validación en servidor ⏳
-│   │   ├── Http/Resources/        formato de las respuestas JSON ⏳
-│   │   ├── Http/Middleware/       SetLocale, EnsureAdmin ⏳
+│   │   ├── Http/Requests/         validación en servidor ✅ (Auth/*, Availability, FreeRooms, StoreReservation, Concerns/ValidatesStayDates)
+│   │   ├── Http/Resources/        User, RoomType, Amenity, Reservation ✅
+│   │   ├── Http/Middleware/       SetLocale, EnsureAdmin (alias «admin») ✅
+│   │   ├── Listeners/             StoreEmailCopy: copia cada email en email_logs ✅
 │   │   ├── Models/ (+ Concerns/HasTranslations) ✅
-│   │   ├── Policies/              ReservationPolicy ⏳
-│   │   ├── Services/              PricingService ✅ · AvailabilityService, ReservationService,
-│   │   │                          CancellationPolicy, FakePaymentGateway ⏳
+│   │   ├── Policies/              ReservationPolicy ✅
+│   │   ├── Services/              PricingService, AvailabilityService, ReservationService,
+│   │   │                          CancellationPolicy ✅ · FakePaymentGateway ⏳
 │   │   └── Mail/                  ReservationConfirmed, ReservationCancelled ⏳
 │   ├── config/hotel.php           reglas de negocio ✅
 │   ├── database/migrations, seeders ✅
-│   ├── lang/es, en, de ⏳
+│   ├── lang/es, en, de ✅ (messages, validation, auth, passwords) + es.json/de.json (textos de emails)
 │   ├── resources/views/           status.blade.php ✅ · emails/ ⏳
-│   ├── routes/api.php, web.php ✅ (solo /api/health y la página de estado)
-│   └── tests/Feature/ ⏳
+│   ├── routes/api.php, web.php ✅ (17 rutas de la API; grupo /api/admin vacío para la fase 4)
+│   ├── phpunit.xml, tests/TestCase.php ✅
+│   └── tests/Feature/             Auth, Availability, Reservation, Cancellation (31 tests) ✅
 └── frontend/             React + Vite ⏳ (no existe todavía)
     ├── public/images/             ilustraciones SVG
     └── src/ api/ components/ context/ i18n/ pages/ pages/admin/ utils/validation/ styles/
@@ -251,7 +256,32 @@ En el entorno de Claude solo se pudo comprobar la **sintaxis** (`php -l` en todo
 4. **Comprobaciones de integridad, todas a 0 errores:** solapes, reservas dentro de bloqueos, fechas, totales frente a habitaciones, capacidad, huéspedes, tipo de cada habitación, fechas en el futuro, penalización más reembolso, cobros y reembolsos, últimos 4 dígitos de la tarjeta, desglose por noche, temporadas solapadas y traducciones. El precio de `doble-brisa` del 30/03 al 02/04 con cambio de temporada da 88 + 88 + 110 = 286 €, que es lo correcto.
 5. `npm run dev` elige el PHP 8.3.13 de Laragon aunque haya otro PHP (el de XAMPP) en el PATH, prepara la base de datos y arranca el backend: `/` responde 200 y `/api/health` funciona.
 
-**✅ Fase 1 verificada.** Siguiente paso: fase 2.
+**✅ Fase 1 verificada.**
+
+### Fase 2 · Backend (API REST) ✅ (30/11/2026; **pendiente de que el usuario la confirme**)
+- **Rutas** (`routes/api.php`): ver la tabla «API» del README. Las de reservas usan el código: `/api/reservations/{reservation:code}`.
+- **Idioma:** `SetLocale` (en el grupo `api`) mira `?lang=`, después `Accept-Language`, después `users.locale` y, si no hay nada, `es`. Añade la cabecera `Content-Language`.
+- **Autenticación:** Sanctum SPA con `Auth::guard('web')`. Se regenera la sesión al entrar, se usa `throttle:login` (5 por minuto por email + IP) y el email se guarda siempre en minúsculas. El mensaje de error de login es genérico. `role` se asigna aparte, nunca en masa.
+- **Contraseñas:** `Password::defaults()` = mínimo 8, con letras y números, y como mucho 72 caracteres (el límite de bcrypt). La recuperación usa el broker estándar y `ResetPassword::createUrlUsing` lleva el enlace a `FRONTEND_URL`. `User` implementa `HasLocalePreference`, así que el email sale en su idioma.
+- **Buzón de pruebas:** el listener `App\Listeners\StoreEmailCopy` (se descubre solo) guarda cada `MessageSent` en `email_logs`. **En la fase 5:** para enlazar un email con una reserva, añadir la cabecera `X-Reservation-Id` (`StoreEmailCopy::RESERVATION_HEADER`).
+- **Disponibilidad:** `AvailabilityService::freeRoomsQuery()` es la única fuente de verdad; la usan la búsqueda y la reserva. «Hoy» se calcula en `Europe/Madrid`. Se guarda en UTC (la zona por defecto de la app).
+- **Reservas:** `ReservationService::create()` hace `lockForUpdate` sobre las habitaciones, ordenadas por id, y vuelve a comprobar con `freeRoomsQuery()` dentro de la transacción. Los errores de negocio son 422 con la clave `rooms.N.room_id` o `rooms.N.guests`.
+- **Cancelación:** `CancellationPolicy`:
+  - plazo gratis **incluido** el instante exacto del límite;
+  - **no se puede cancelar después de las 13:00 del día de llegada** (decisión de implementación: desde ahí la gestiona el admin como «no presentado»);
+  - una reserva pendiente se cancela sin coste;
+  - el reembolso se registra como `payments.type=refund` a la tarjeta del cobro. **En la fase 5** lo hará `FakePaymentGateway`.
+- **Autorización:** `ReservationPolicy` responde **404** (no 403) cuando un cliente intenta ver la reserva de otro. Un admin puede verlas todas y la respuesta incluye `user`.
+- **Errores:** `shouldRenderJsonWhen('api/*')`: la API siempre responde JSON.
+- **Dependencias de desarrollo añadidas:** `mockery/mockery` y `nunomaduro/collision` (activa `php artisan test`).
+- **Verificación:**
+  - `npm test` pasa los 31 tests (180 comprobaciones);
+  - prueba real con curl sobre la MySQL de Laragon: login sin CSRF da 419; con CSRF, 200; disponibilidad, reserva, retención, cancelación, reserva ajena (404), logout y recuperación de contraseña en alemán, todo correcto;
+  - después se restauraron los datos de prueba con `app:install --fresh`.
+- **Notas para la fase 3:**
+  - `rooms.notes` (p. ej. «Esquina, más luz») **no está traducido**: es texto libre del admin, solo en español;
+  - el frontend debe enviar `Accept-Language` con el idioma elegido;
+  - las rutas de imágenes `/images/rooms/{slug}.svg` siguen sin existir.
 
 ---
 
@@ -283,38 +313,8 @@ En el entorno de Claude solo se pudo comprobar la **sintaxis** (`php -l` en todo
 
 ## 10. Lo que falta, fase por fase
 
-### Fase 2 · Backend (API REST)
-- **Middleware y configuración:**
-  - `SetLocale` lee `Accept-Language` o `?lang=` (es/en/de);
-  - `EnsureAdmin` protege las rutas de administración;
-  - límite de intentos en el login.
-- **Autenticación (Sanctum SPA):**
-  - `GET /sanctum/csrf-cookie`;
-  - `POST /api/register`, `POST /api/login`, `POST /api/logout`, `GET /api/me`, `PATCH /api/me` (idioma y teléfono);
-  - validación con Form Requests: contraseña de 8 o más caracteres con letras y números, email único;
-  - posible: recuperar contraseña.
-- **Catálogo:**
-  - `GET /api/room-types` (traducidos, con portada, servicios y "desde X €");
-  - `GET /api/room-types/{slug}` (detalle e imágenes).
-- **Disponibilidad (`AvailabilityService`):**
-  - `GET /api/availability?check_in&check_out&guests&rooms=N` devuelve los tipos con habitaciones libres, su capacidad y el precio total (con `PricingService`);
-  - `GET /api/availability/{slug}/rooms?check_in&check_out` devuelve las **habitaciones concretas libres** de ese tipo (número, planta y notas);
-  - se excluyen las reservas que ocupan, los bloqueos de habitación y de hotel, y las habitaciones inactivas.
-- **Reservas (`ReservationService`):**
-  - `POST /api/reservations` con `{check_in, check_out, rooms: [{room_id, guests}], special_requests}`;
-  - todo dentro de `DB::transaction` con `lockForUpdate()` sobre las habitaciones, volviendo a comprobar los solapes;
-  - la reserva se crea en `pending_payment` con `expires_at = now + 15 min`;
-  - se valida la capacidad por habitación, el máximo de habitaciones (`config('hotel.max_rooms_per_reservation')`), que la llegada sea hoy o posterior y que la salida sea posterior a la llegada.
-- **Mis reservas:**
-  - `GET /api/reservations` y `GET /api/reservations/{code}` (con `ReservationPolicy`: solo el propietario o un admin);
-  - `GET /api/reservations/{code}/cancellation-quote` muestra el importe a devolver antes de cancelar;
-  - `POST /api/reservations/{code}/cancel`.
-- **`CancellationPolicy`:**
-  - fecha límite = `check_in 13:00 Europe/Madrid − 72 h`;
-  - antes de la fecha límite se devuelve el 100 %; después, penalización del 25 % y reembolso del 75 %;
-  - solo se pueden cancelar reservas confirmadas o pendientes.
-- **Resources JSON y mensajes de validación** traducidos en `lang/es|en|de`.
-- **Tests Feature (PHPUnit con SQLite en memoria):** solapes (incluida la frontera del mismo día de salida y entrada), bloqueos, precio con cambio de temporada a mitad de estancia, cancelación justo antes y justo después de las 72 h, y que un cliente no puede ver reservas ajenas. Añadir `phpunit.xml` y `tests/TestCase.php`.
+### Fase 2 · Backend ✅
+Hecha: ver §8.
 
 ### Fase 3 · Frontend (React + Vite)
 - Crear `frontend/` con Vite, React, react-router, axios, react-i18next, react-hook-form y zod.

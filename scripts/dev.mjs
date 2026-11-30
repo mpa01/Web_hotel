@@ -30,6 +30,8 @@ const COMPOSER = join(ROOT, 'tools', 'composer.phar');
 const LARAGON = process.env.LARAGON_ROOT || 'C:\\laragon';
 const IS_WINDOWS = process.platform === 'win32';
 const FRESH = process.argv.includes('--fresh');
+// `npm test`: solo ejecuta los tests del backend (no toca MySQL ni arranca servidores).
+const TEST = process.argv.includes('--test');
 
 const BACKEND_URL = 'http://127.0.0.1:8000';
 const FRONTEND_URL = 'http://localhost:5173';
@@ -155,6 +157,8 @@ function checkPhp() {
   const needed = [...REQUIRED_EXTENSIONS];
   // zip solo hace falta para que Composer descargue las dependencias la primera vez.
   if (!existsSync(join(BACKEND, 'vendor', 'autoload.php'))) needed.push('zip');
+  // Los tests usan una base de datos SQLite en memoria.
+  if (TEST) needed.push('pdo_sqlite');
 
   const missing = needed.filter((ext) => !modules.includes(ext));
   if (missing.length > 0) {
@@ -293,11 +297,25 @@ function startServers(php) {
 
 /* ---------- Programa principal ---------- */
 
-console.log(bold(pink('\n☀  AI Hotels · arranque en local')));
+/** `npm test`: instala dependencias si faltan y ejecuta los tests del backend. */
+function runTests(php) {
+  if (!existsSync(join(BACKEND, 'vendor', 'autoload.php'))) {
+    step('Instalando dependencias de Laravel (solo la primera vez)…');
+    run(php, [COMPOSER, 'install', '--no-interaction', '--prefer-dist', '--no-progress'], BACKEND,
+      'No se pudieron instalar las dependencias de Laravel.', ['Comprueba tu conexión a internet y vuelve a intentarlo.']);
+  }
+  step('Ejecutando los tests del backend…');
+  const result = spawnSync(php, ['artisan', 'test'], { cwd: BACKEND, stdio: 'inherit' });
+  process.exit(result.status ?? 1);
+}
+
+console.log(bold(pink(TEST ? '\n☀  AI Hotels · tests' : '\n☀  AI Hotels · arranque en local')));
 step('Comprobando requisitos…');
 checkNode();
 const php = checkPhp();
 if (!existsSync(COMPOSER)) fail('Falta tools/composer.phar. Vuelve a descargar el proyecto completo.');
+
+if (TEST) runTests(php);
 
 setupBackend(php);
 setupFrontend();
